@@ -8,19 +8,40 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Mise en page plein écran épurée pour la projection en classe et l'usage sur mobile
+# Suppression complète des marges et barres Streamlit pour un affichage plein écran réel
 st.markdown(
     """
     <style>
-        #MainMenu { visibility: hidden; }
-        footer { visibility: hidden; }
-        header { visibility: hidden; }
+        html, body,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"],
+        [data-testid="stMainBlockContainer"],
         .block-container {
-            padding-top: 0.5rem;
-            padding-bottom: 0.5rem;
-            padding-left: 0.8rem;
-            padding-right: 0.8rem;
-            max-width: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            overflow: hidden !important;
+            background: #EEF2F6 !important;
+        }
+        #MainMenu,
+        footer,
+        header,
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"] {
+            display: none !important;
+        }
+        iframe {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            border: none !important;
+            display: block !important;
+            z-index: 9999 !important;
         }
     </style>
     """,
@@ -30,7 +51,7 @@ st.markdown(
 html_file = Path(__file__).parent / "simulation.html"
 
 if not html_file.exists():
-    st.error("Le fichier 'simulation.html' est introuvable dans le répertoire de l'application.")
+    st.error("Le fichier 'simulation.html' est introuvable dans le répertoire du projet.")
 else:
     html_content = html_file.read_text(encoding="utf-8")
-    components.html(html_content, height=900, scrolling=True)
+    components.html(html_content, height=900, scrolling=False)
