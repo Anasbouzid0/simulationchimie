@@ -3,158 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suivi d'une transformation chimique — Laboratoire virtuel</title>
+<title>Suivi d'une transformation chimique — 1ère Année Bac SE</title>
 <style>
   :root {
-    --navy: #1E3A5F;
-    --navy-dark: #142842;
-    --navy-soft: #EDF3F9;
-    --green: #1F7A4C;
-    --green-soft: #EEF8F2;
-    --amber: #B4690E;
-    --amber-soft: #FDF8EE;
+    --navy: #1B365D;
+    --navy-dark: #102440;
+    --navy-soft: #EBF1F8;
+    --green: #1B7A46;
+    --green-soft: #ECF8F1;
+    --amber: #B26208;
+    --amber-soft: #FDF6E7;
     --crimson: #B42318;
-    --crimson-soft: #FEF3F2;
+    --crimson-soft: #FEF2F2;
+    --bg: #EEF2F6;
     --surface: #FFFFFF;
-    --bg: #F3F5F8;
-    --border: #D5DEE8;
-    --text: #1A2433;
-    --muted: #526275;
+    --border: #CFD9E5;
+    --text: #172331;
+    --muted: #526377;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  html, body {
+    width: 100%;
+    height: 100%;
     background: var(--bg);
     color: var(--text);
-    padding: 14px;
-    line-height: 1.48;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.42;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  .wrapper {
-    max-width: 1160px;
-    margin: 0 auto;
+  .app-shell {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px 12px;
+    gap: 10px;
   }
 
-  /* EN-TÊTE ACADÉMIQUE */
+  /* EN-TÊTE */
   .topbar {
     background: linear-gradient(135deg, var(--navy), var(--navy-dark));
     color: #FFFFFF;
-    padding: 15px 22px;
+    padding: 10px 18px;
     border-radius: 8px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-    box-shadow: 0 2px 8px rgba(20, 40, 66, 0.18);
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(16, 36, 64, 0.18);
+    flex-shrink: 0;
   }
   .topbar-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.28rem;
+    font-size: 1.18rem;
     font-weight: 700;
-    letter-spacing: 0.2px;
   }
-  .topbar-meta {
-    font-size: 0.84rem;
-    color: #D2DFEE;
-    margin-top: 2px;
+  .topbar-sub {
+    font-size: 0.8rem;
+    color: #C9DAEE;
   }
-
-  .audio-toggle {
-    display: inline-flex;
+  .topbar-actions {
+    display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: rgba(255, 255, 255, 0.12);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    padding: 6px 12px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.18s;
   }
-  .audio-toggle:hover { background: rgba(255, 255, 255, 0.22); }
-  .audio-toggle.muted {
-    background: rgba(180, 35, 24, 0.78);
-    border-color: rgba(255, 190, 190, 0.6);
+  .tool-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .tool-btn.muted {
+    background: rgba(180, 35, 24, 0.82);
+    border-color: rgba(255, 195, 195, 0.55);
   }
 
-  /* NAVIGATION PAR AXES */
-  .nav-tabs {
+  /* ONGLETS */
+  .tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    flex-shrink: 0;
   }
-  @media (max-width: 720px) {
-    .nav-tabs { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .tabs { grid-template-columns: 1fr; }
   }
-  .nav-btn {
-    padding: 11px 14px;
+  .tab-btn {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 7px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--navy);
+    padding: 9px 13px;
     text-align: left;
-    transition: all 0.18s;
+    cursor: pointer;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.15s;
   }
-  .nav-btn span.nav-num {
+  .tab-btn small {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.55px;
     color: var(--muted);
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
-  .nav-btn:hover { border-color: var(--navy); background: var(--navy-soft); }
-  .nav-btn.active {
+  .tab-btn:hover { border-color: var(--navy); background: var(--navy-soft); }
+  .tab-btn.active {
     background: var(--navy);
     border-color: var(--navy);
     color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(30, 58, 95, 0.22);
   }
-  .nav-btn.active span.nav-num { color: #B8CFE8; }
+  .tab-btn.active small { color: #B8D0EA; }
 
-  .section-panel { display: none; }
-  .section-panel.active { display: block; }
+  /* CONTENU PRINCIPAL */
+  .panel { display: none; flex: 1; }
+  .panel.active { display: flex; flex-direction: column; }
 
-  /* GRILLE & CARTES */
-  .layout-2col {
+  .grid-main {
     display: grid;
-    grid-template-columns: 1.22fr 0.98fr;
-    gap: 14px;
-    align-items: start;
+    grid-template-columns: 1.32fr 0.92fr;
+    gap: 12px;
+    flex: 1;
+    align-items: stretch;
   }
-  @media (max-width: 860px) {
-    .layout-2col { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .grid-main { grid-template-columns: 1fr; }
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 15px;
-    box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
-  .card-header {
+  .card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding-bottom: 9px;
-    margin-bottom: 12px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
     border-bottom: 1.5px solid var(--navy-soft);
   }
   .card-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--navy);
   }
@@ -164,85 +175,117 @@
     height: auto;
     display: block;
     border-radius: 6px;
-    border: 1px solid #CAD6E2;
-    background: #F9FBFD;
+    border: 1px solid #C5D2E0;
+    background: #F8FAFC;
   }
 
   /* ÉTIQUETTES D'ÉTAT */
-  .status-pill {
-    font-size: 0.76rem;
+  .pill {
+    font-size: 0.74rem;
     font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
+    padding: 3px 9px;
+    border-radius: 16px;
     white-space: nowrap;
   }
-  .pill-neutral { background: var(--navy-soft); color: var(--navy); }
-  .pill-active  { background: var(--amber-soft); color: var(--amber); border: 1px solid #EBD0A0; }
-  .pill-done    { background: var(--green-soft); color: var(--green); border: 1px solid #B7E0C9; }
-  .pill-alert   { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #F2B8B5; }
+  .pill-navy  { background: var(--navy-soft); color: var(--navy); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #EAD09B; }
+  .pill-green { background: var(--green-soft); color: var(--green); border: 1px solid #B3DFC6; }
+  .pill-red   { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #F1B7B3; }
 
-  /* BARRE DE PROTOCOLES / BOUTONS */
-  .protocol-label {
-    font-size: 0.78rem;
+  /* BOUTONS */
+  .step-heading {
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--muted);
-    margin: 12px 0 6px;
+    margin: 10px 0 5px;
   }
-  .btn-group {
+  .btn-row {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
   }
   .btn {
-    padding: 8px 13px;
+    padding: 7px 12px;
     border-radius: 6px;
     border: 1px solid transparent;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    transition: background 0.14s, transform 0.08s;
   }
   .btn:active:not(:disabled) { transform: translateY(1px); }
-  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-
-  .btn-primary { background: var(--navy); color: #FFFFFF; }
-  .btn-primary:hover:not(:disabled) { background: var(--navy-dark); }
-
-  .btn-secondary { background: #F1F5F9; color: var(--navy); border-color: #CBD5E1; }
-  .btn-secondary:hover:not(:disabled) { background: #E2E8F0; }
-
-  .btn-amber { background: var(--amber); color: #FFFFFF; }
-  .btn-amber:hover:not(:disabled) { background: #96550A; }
-
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-navy    { background: var(--navy); color: #FFFFFF; }
+  .btn-navy:hover:not(:disabled)    { background: var(--navy-dark); }
+  .btn-light   { background: #F1F5F9; color: var(--navy); border-color: #CBD5E1; }
+  .btn-light:hover:not(:disabled)   { background: #E2E8F0; }
+  .btn-amber   { background: var(--amber); color: #FFFFFF; }
+  .btn-amber:hover:not(:disabled)   { background: #8F4F06; }
   .btn-crimson { background: var(--crimson); color: #FFFFFF; }
-  .btn-crimson:hover:not(:disabled) { background: #911A12; }
+  .btn-crimson:hover:not(:disabled) { background: #8E1A11; }
+  .btn-green   { background: var(--green); color: #FFFFFF; }
+  .btn-green:hover:not(:disabled)   { background: #135D34; }
 
-  .btn-green { background: var(--green); color: #FFFFFF; }
-  .btn-green:hover:not(:disabled) { background: #165E39; }
-
-  /* FORMULAIRES ET CURSEURS */
-  .control-block {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+  /* BANDEAU ÉQUATION & INSTRUMENTS */
+  .eq-box {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    border: 1px solid #CBDCEE;
+    padding: 7px 10px;
     border-radius: 6px;
-    padding: 9px 12px;
     margin-bottom: 9px;
   }
-  .control-block.highlight {
-    background: var(--amber-soft);
-    border-color: #E7CA94;
+
+  .meters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
   }
-  .control-row {
+  .meter {
+    background: #F8FAFC;
+    border: 1px solid #D9E2EC;
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 7px 8px;
+    text-align: center;
+  }
+  .meter.m-green { border-top-color: var(--green); }
+  .meter.m-red   { border-top-color: var(--crimson); }
+  .meter-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .meter-val {
+    font-size: 1.04rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    margin-top: 1px;
+  }
+
+  .ctrl {
+    background: #F8FAFC;
+    border: 1px solid #E1E8F0;
+    border-radius: 6px;
+    padding: 7px 11px;
+    margin-bottom: 8px;
+  }
+  .ctrl.accent {
+    background: var(--amber-soft);
+    border-color: #E7CA92;
+  }
+  .ctrl-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 0.86rem;
+    font-size: 0.83rem;
     font-weight: 600;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
-  .control-value {
+  .ctrl-val {
     font-variant-numeric: tabular-nums;
     color: var(--navy);
     font-weight: 700;
@@ -254,110 +297,50 @@
   }
   select {
     width: 100%;
-    padding: 8px 10px;
-    border-radius: 6px;
+    padding: 7px 9px;
     border: 1px solid #C5D2E0;
+    border-radius: 6px;
     background: #FFFFFF;
     color: var(--navy);
-    font-size: 0.89rem;
+    font-size: 0.86rem;
     font-weight: 600;
   }
 
-  /* BANDEAU ÉQUATION & MESURES */
-  .equation-bar {
-    font-family: Georgia, "Times New Roman", serif;
-    text-align: center;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--navy);
-    background: var(--navy-soft);
-    border: 1px solid #CFE0F2;
-    padding: 9px 10px;
+  /* JOURNAL & LISTE */
+  .note-box {
+    padding: 9px 12px;
     border-radius: 6px;
-    margin-bottom: 11px;
-  }
-
-  .readout-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .readout {
-    background: #F8FAFC;
-    border: 1px solid #DDE6F0;
-    border-top: 3px solid var(--navy);
-    border-radius: 6px;
-    padding: 8px 9px;
-    text-align: center;
-  }
-  .readout.green { border-top-color: var(--green); }
-  .readout.crimson { border-top-color: var(--crimson); }
-  .readout-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .readout-val {
-    font-size: 1.06rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-    margin-top: 2px;
-  }
-
-  /* JOURNAL D'OBSERVATION */
-  .observation-box {
-    padding: 10px 13px;
-    border-radius: 6px;
-    font-size: 0.87rem;
+    font-size: 0.84rem;
     background: #F8FAFC;
     border: 1px solid #DCE4EE;
     border-left: 4px solid var(--navy);
-    margin-top: 10px;
-    min-height: 64px;
+    margin-top: 8px;
   }
-  .observation-box.ok {
-    background: var(--green-soft);
-    border-color: #C3E6D1;
-    border-left-color: var(--green);
-  }
-  .observation-box.warn {
-    background: var(--amber-soft);
-    border-color: #EDD7AA;
-    border-left-color: var(--amber);
-  }
-  .observation-box.pop {
-    background: var(--crimson-soft);
-    border-color: #F4C4C0;
-    border-left-color: var(--crimson);
-  }
+  .note-box.ok   { background: var(--green-soft); border-color: #BFE3CE; border-left-color: var(--green); }
+  .note-box.warn { background: var(--amber-soft); border-color: #ECD5A6; border-left-color: var(--amber); }
+  .note-box.pop  { background: var(--crimson-soft); border-color: #F4C3BF; border-left-color: var(--crimson); }
 
-  /* SYNTHÈSE DES ESPÈCES */
-  .species-list {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #E5ECF3;
-    font-size: 0.85rem;
-    color: #2B3A4B;
+  .summary-list {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #E4ECF3;
+    font-size: 0.82rem;
+    color: #2A394A;
   }
-  .species-list ul {
-    margin-left: 17px;
-    margin-top: 5px;
-  }
-  .species-list li { margin-bottom: 4px; }
+  .summary-list ul { margin-left: 16px; margin-top: 4px; }
+  .summary-list li { margin-bottom: 4px; }
 
   /* TABLEAU D'AVANCEMENT */
   .adv-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.83rem;
-    margin-top: 8px;
+    font-size: 0.81rem;
+    margin-top: 4px;
     font-variant-numeric: tabular-nums;
   }
   .adv-table th, .adv-table td {
-    border: 1px solid #BFCDE0;
-    padding: 6px 4px;
+    border: 1px solid #BCCBE0;
+    padding: 5px 4px;
     text-align: center;
   }
   .adv-table th {
@@ -365,33 +348,32 @@
     color: var(--navy);
     font-weight: 700;
   }
-  .adv-table tr.active-row {
-    background: #FDF7E7;
+  .adv-table tr.cur-row {
+    background: #FDF7E6;
     font-weight: 700;
   }
-  .adv-table td.zero-cell {
+  .adv-table td.zero {
     background: #FDECEB;
     color: var(--crimson);
     font-weight: 700;
   }
-  .formula-hint {
+  .hint {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 400;
     color: var(--muted);
-    margin-top: 1px;
   }
 
-  .legend-bar {
+  .legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    font-size: 0.79rem;
+    gap: 11px;
+    font-size: 0.77rem;
     color: var(--muted);
-    margin-top: 8px;
+    margin-top: 7px;
   }
-  .legend-entry {
+  .legend-item {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -399,116 +381,126 @@
     color: var(--text);
   }
   .swatch {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.28);
-    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.25);
   }
 </style>
 </head>
 <body>
-<div class="wrapper">
+<div class="app-shell">
 
   <!-- EN-TÊTE -->
   <header class="topbar">
     <div>
       <div class="topbar-title">Unité 4 : Suivi d'une transformation chimique</div>
-      <div class="topbar-meta">1ère Année Bac Sciences Expérimentales &bull; Lycée Qualifiant Hassan II &mdash; Kceibya &bull; Pr. BOUZID Anas</div>
+      <div class="topbar-sub">1ère Année Bac Sciences Expérimentales &bull; Lycée Qualifiant Hassan II &mdash; Kceibya &bull; Pr. BOUZID Anas</div>
     </div>
-    <button id="btnAudio" class="audio-toggle" onclick="toggleAudio()" aria-label="Activer ou couper le son">
-      <svg id="iconAudioOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <svg id="iconAudioOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-      <span id="audioLabel">Son activé</span>
-    </button>
+    <div class="topbar-actions">
+      <button id="btnAudio" class="tool-btn" onclick="toggleAudio()">
+        <svg id="svgVolOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="svgVolOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="txtAudio">Son activé</span>
+      </button>
+      <button id="btnFullscreen" class="tool-btn" onclick="toggleFullscreen()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span id="txtFS">Plein écran</span>
+      </button>
+    </div>
   </header>
 
-  <!-- ONGLETS -->
-  <nav class="nav-tabs" role="tablist">
-    <button class="nav-btn active" onclick="switchTab(0)">
-      <span class="nav-num">Axe I &bull; Expérience de laboratoire</span>
-      Action de l'acide chlorhydrique sur le fer
+  <!-- NAVIGATION -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">
+      <small>Axe I &bull; Paillasse expérimentale</small>
+      Action de l'acide chlorhydrique sur le fer et tests
     </button>
-    <button class="nav-btn" onclick="switchTab(1)">
-      <span class="nav-num">Axe II &bull; Modélisation</span>
-      Évolution microscopique et tableau d'avancement
+    <button class="tab-btn" onclick="switchTab(1)">
+      <small>Axe II &bull; Modélisation et bilan</small>
+      Échelle microscopique, courbes n(x) et tableau d'avancement
     </button>
-    <button class="nav-btn" onclick="switchTab(2)">
-      <span class="nav-num">Axe III &bull; Suivi quantitatif</span>
-      Mesure du volume de dihydrogène dégagé
+    <button class="tab-btn" onclick="switchTab(2)">
+      <small>Axe III &bull; Suivi quantitatif</small>
+      Mesure du volume de dihydrogène par déplacement d'eau
     </button>
   </nav>
 
   <!-- =================================================================== -->
-  <!-- AXE I : PAILASSE RÉALISTE — FER + ACIDE CHLORHYDRIQUE + TESTS       -->
+  <!-- AXE I : EXPÉRIENCE RÉALISTE FER + HCl + GAZ + BOUCHON + FLAMME      -->
   <!-- =================================================================== -->
-  <section id="tab-0" class="section-panel active">
-    <div class="layout-2col">
+  <section id="panel-0" class="panel active">
+    <div class="grid-main">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">Paillasse : Réaction et tests d'identification</div>
-          <span id="labBadge" class="status-pill pill-neutral">État initial</span>
+        <div class="card-head">
+          <div class="card-title">Paillasse : Réaction chimique et identification des produits</div>
+          <span id="labPill" class="pill pill-navy">État initial</span>
         </div>
 
-        <canvas id="labCanvas" width="620" height="390"></canvas>
+        <canvas id="labCanvas"></canvas>
 
-        <div class="protocol-label">1. Protocole sur le tube réactionnel (mise en évidence du gaz)</div>
-        <div class="btn-group">
-          <button id="btnPour" class="btn btn-primary" onclick="actionPourAcid()">1. Verser l'acide (HCl)</button>
+        <div class="step-heading">1. Protocole d'identification du gaz dégagé</div>
+        <div class="btn-row">
+          <button id="btnPour" class="btn btn-navy" onclick="actionPourAcid()">1. Verser l'acide (HCl)</button>
           <button id="btnStopper" class="btn btn-amber" onclick="actionToggleStopper()" disabled>2. Boucher le tube</button>
           <button id="btnFlame" class="btn btn-crimson" onclick="actionFlameTest()" disabled>3. Approcher la flamme</button>
         </div>
 
-        <div class="protocol-label">2. Tests d'identification sur la solution finale S</div>
-        <div class="btn-group">
-          <button id="btnTestAg" class="btn btn-secondary" onclick="actionTestAg()" disabled>Tube 1 : + Nitrate d'argent</button>
-          <button id="btnTestNaOH" class="btn btn-green" onclick="actionTestNaOH()" disabled>Tube 2 : + Soude (NaOH)</button>
-          <button class="btn btn-secondary" onclick="resetLab()" style="margin-left:auto;">Réinitialiser</button>
+        <div class="step-heading">2. Tests d'identification des ions sur la solution finale S</div>
+        <div class="btn-row">
+          <button id="btnAg" class="btn btn-light" onclick="actionTestAg()" disabled>Tube 1 : + Nitrate d'argent</button>
+          <button id="btnNaOH" class="btn btn-green" onclick="actionTestNaOH()" disabled>Tube 2 : + Soude (NaOH)</button>
+          <button class="btn btn-light" onclick="resetLab()" style="margin-left:auto;">Réinitialiser</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">Suivi expérimental et bilan</div>
+        <div class="card-head">
+          <div class="card-title">Appareils de mesure et observations</div>
         </div>
 
-        <div class="equation-bar">
+        <div class="eq-box">
           Fe<sub>(s)</sub> + 2 H<sup>+</sup><sub>(aq)</sub> &longrightarrow; Fe<sup>2+</sup><sub>(aq)</sub> + H<sub>2(g)</sub>
         </div>
 
-        <div class="readout-grid">
-          <div class="readout">
-            <div class="readout-label">pH mesuré</div>
-            <div id="valPH" class="readout-val">2,35</div>
+        <div class="meters">
+          <div class="meter">
+            <div class="meter-lbl">pH-mètre</div>
+            <div id="valPH" class="meter-val">2,35</div>
           </div>
-          <div class="readout green">
-            <div class="readout-label">Température T</div>
-            <div id="valTemp" class="readout-val">20,0 °C</div>
+          <div class="meter m-green">
+            <div class="meter-lbl">Thermomètre</div>
+            <div id="valTemp" class="meter-val">20,0 °C</div>
           </div>
-          <div class="readout crimson">
-            <div class="readout-label">Gaz H<sub>2</sub> accumulé</div>
-            <div id="valGasTrap" class="readout-val">0 %</div>
+          <div class="meter m-red">
+            <div class="meter-lbl">H<sub>2</sub> piégé dans le tube</div>
+            <div id="valGasPct" class="meter-val">0 %</div>
           </div>
         </div>
 
-        <div id="labJournal" class="observation-box">
-          <strong>État initial :</strong> De la poudre de fer grise <b>Fe<sub>(s)</sub></b> repose au fond du tube à essais. Versez l'acide chlorhydrique pour observer le début de la transformation chimique.
+        <div id="labNote" class="note-box">
+          <strong>État initial :</strong> De la poudre de fer gris <b>Fe<sub>(s)</sub></b> repose au fond du tube réactionnel. Le flacon d'acide chlorhydrique <b>(H<sup>+</sup> + Cl<sup>&minus;</sup>)</b> est prêt à être versé.
         </div>
 
-        <div class="species-list">
-          <strong>Interprétation des observations :</strong>
+        <div class="summary-list">
+          <strong>Protocole et interprétation scientifique :</strong>
           <ul>
-            <li><b>Réactifs consommés :</b> le fer Fe<sub>(s)</sub> (sa quantité diminue) et les ions hydrogène H<sup>+</sup><sub>(aq)</sub> (le pH augmente).</li>
-            <li><b>Gaz produit :</b> le dihydrogène H<sub>2(g)</sub>. Comme il est plus léger que l'air, il faut <b>boucher le tube</b> pour l'accumuler, puis <b>retirer le bouchon</b> juste avant d'approcher la flamme afin d'entendre la petite détonation (« pop »).</li>
-            <li><b>Ions en solution finale :</b> le précipité vert avec la soude prouve la formation d'ions fer II <b>Fe<sup>2+</sup><sub>(aq)</sub></b> ; le précipité blanc avec le nitrate d'argent montre que les ions chlorure <b>Cl<sup>-</sup><sub>(aq)</sub></b> restent présents (espèces spectatrices).</li>
+            <li><b>Mise en évidence du gaz :</b> dès l'ajout de l'acide, des bulles de dihydrogène <b>H<sub>2(g)</sub></b> apparaissent sur le fer et s'échappent dans l'air. En <b>bouchant le tube</b>, on emprisonne ce gaz ; en <b>retirant le bouchon</b> juste avant d'approcher la bûchette enflammée, la combustion rapide produit la détonation caractéristique (« pop ») et une fine buée d'eau sur le verre.</li>
+            <li><b>Évolution du milieu :</b> la masse de fer diminue, le pH augmente (consommation des ions <b>H<sup>+</sup></b>), la température s'élève (réaction exothermique) et la solution prend une teinte verte (apparition des ions <b>Fe<sup>2+</sup></b>).</li>
+            <li><b>Tests sur la solution S :</b> le précipité blanc dans le tube 1 confirme la présence permanente des ions chlorure <b>Cl<sup>&minus;</sup></b> (espèces spectatrices) ; le précipité vert dans le tube 2 identifie les ions fer II <b>Fe<sup>2+</sup></b>.</li>
           </ul>
         </div>
       </div>
@@ -516,145 +508,142 @@
   </section>
 
   <!-- =================================================================== -->
-  <!-- AXE II : VUE MICROSCOPIQUE & TABLEAU D'AVANCEMENT                   -->
+  <!-- AXE II : MICROSCOPIQUE + COURBES n(x) + TABLEAU D'AVANCEMENT        -->
   <!-- =================================================================== -->
-  <section id="tab-1" class="section-panel">
-    <div class="layout-2col">
+  <section id="panel-1" class="panel">
+    <div class="grid-main">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">Représentation microscopique du système</div>
-          <span id="microBadge" class="status-pill pill-neutral">x = 0,00 mol</span>
+        <div class="card-head">
+          <div class="card-title">Évolution microscopique et courbes n = f(x)</div>
+          <span id="microPill" class="pill pill-navy">x = 0,00 mol</span>
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
-            <label for="rxnSelect">Transformation étudiée :</label>
-          </div>
+        <div class="ctrl">
           <select id="rxnSelect" onchange="changeReaction()">
-            <option value="cu_ag">Cu(s) + 2 Ag⁺(aq) ⟶ Cu²⁺(aq) + 2 Ag(s)  [Exemple II-4]</option>
-            <option value="fe_h">Fe(s) + 2 H⁺(aq) ⟶ Fe²⁺(aq) + H₂(g)  [Activité I-1]</option>
-            <option value="zn_h">Zn(s) + 2 H⁺(aq) ⟶ Zn²⁺(aq) + H₂(g)  [Exercice III-2]</option>
+            <option value="cu_ag">Cu(s) + 2 Ag⁺(aq) ⟶ Cu²⁺(aq) + 2 Ag(s)  — Exemple II-4</option>
+            <option value="fe_h">Fe(s) + 2 H⁺(aq) ⟶ Fe²⁺(aq) + H₂(g)  — Activité I-1</option>
+            <option value="zn_h">Zn(s) + 2 H⁺(aq) ⟶ Zn²⁺(aq) + H₂(g)  — Exercice III-2</option>
           </select>
         </div>
 
-        <canvas id="microCanvas" width="600" height="325"></canvas>
-        <div id="microLegend" class="legend-bar"></div>
+        <canvas id="microCanvas"></canvas>
+        <div id="microLegend" class="legend"></div>
 
-        <div class="btn-group" style="margin-top:11px; justify-content:center;">
-          <button id="btnMicroPlay" class="btn btn-primary" onclick="toggleMicroPlay()">Lancer l'évolution</button>
-          <button class="btn btn-secondary" onclick="stepMicro(+0.5)">+ 0,5 mol</button>
-          <button class="btn btn-secondary" onclick="stepMicro(-0.5)">− 0,5 mol</button>
+        <div class="btn-row" style="margin-top:10px; justify-content:center;">
+          <button id="btnMicroPlay" class="btn btn-navy" onclick="toggleMicroPlay()">Lancer l'évolution</button>
+          <button class="btn btn-light" onclick="stepMicro(+0.5)">+ 0,5 mol</button>
+          <button class="btn btn-light" onclick="stepMicro(-0.5)">&minus; 0,5 mol</button>
           <button class="btn btn-amber" onclick="setStoichiometric()">Mélange stœchiométrique</button>
-          <button class="btn btn-secondary" onclick="resetMicroX()">État initial (x = 0)</button>
+          <button class="btn btn-light" onclick="resetMicroX()">État initial (x = 0)</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
+        <div class="card-head">
           <div class="card-title">Tableau d'avancement</div>
-          <span id="limitPill" class="status-pill pill-alert">Réactif limitant : Ag⁺</span>
+          <span id="limitPill" class="pill pill-red">Réactif limitant : Ag⁺</span>
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
+        <div class="ctrl">
+          <div class="ctrl-top">
             <span id="lblNiA">Quantité initiale n<sub>i</sub>(Cu) :</span>
-            <span id="valNiA" class="control-value">2,0 mol</span>
+            <span id="valNiA" class="ctrl-val">2,0 mol</span>
           </div>
           <input type="range" id="sliderNiA" min="0.5" max="4.0" step="0.5" value="2.0" oninput="updateMicroParams()">
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
+        <div class="ctrl">
+          <div class="ctrl-top">
             <span id="lblNiB">Quantité initiale n<sub>i</sub>(Ag<sup>+</sup>) :</span>
-            <span id="valNiB" class="control-value">2,0 mol</span>
+            <span id="valNiB" class="ctrl-val">2,0 mol</span>
           </div>
           <input type="range" id="sliderNiB" min="0.5" max="6.0" step="0.5" value="2.0" oninput="updateMicroParams()">
         </div>
 
-        <div class="control-block highlight">
-          <div class="control-row">
+        <div class="ctrl accent">
+          <div class="ctrl-top">
             <span>Avancement de la réaction <i>x</i> (en mol) :</span>
-            <span id="valX" class="control-value" style="color:var(--crimson);">0,00 / 1,00 mol</span>
+            <span id="valX" class="ctrl-val" style="color:var(--crimson);">0,00 / 1,00 mol</span>
           </div>
           <input type="range" id="sliderX" min="0" max="1" step="0.05" value="0" oninput="onSliderXChange()">
         </div>
 
         <table class="adv-table" id="advTable"></table>
-
-        <div id="microExplain" class="observation-box"></div>
+        <div id="microNote" class="note-box"></div>
       </div>
     </div>
   </section>
 
   <!-- =================================================================== -->
-  <!-- AXE III : SUIVI PAR VOLUME DE GAZ DÉGAGÉ (ZINC + ACIDE)             -->
+  <!-- AXE III : SUIVI PAR VOLUME DE GAZ (ZINC + HCl — DÉPLACEMENT D'EAU)  -->
   <!-- =================================================================== -->
-  <section id="tab-2" class="section-panel">
-    <div class="layout-2col">
+  <section id="panel-2" class="panel">
+    <div class="grid-main">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">Montage par déplacement d'eau</div>
-          <span id="gasBadge" class="status-pill pill-neutral">Montage prêt</span>
+        <div class="card-head">
+          <div class="card-title">Montage expérimental : déplacement d'eau</div>
+          <span id="gasPill" class="pill pill-navy">Montage prêt</span>
         </div>
 
-        <canvas id="gasCanvas" width="600" height="365"></canvas>
+        <canvas id="gasCanvas"></canvas>
 
-        <div class="btn-group" style="margin-top:12px;">
-          <button id="btnGasRun" class="btn btn-primary" onclick="startGasExp()">Lancer la réaction</button>
-          <button class="btn btn-secondary" onclick="resetGasExp()">Réinitialiser</button>
+        <div class="btn-row" style="margin-top:10px;">
+          <button id="btnGasRun" class="btn btn-navy" onclick="startGasExp()">Lancer la réaction</button>
+          <button class="btn btn-light" onclick="resetGasExp()">Réinitialiser</button>
           <button class="btn btn-amber" onclick="setCourseDefaults()" style="margin-left:auto;">Données de l'exercice (0,20 g)</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">Paramètres initiaux et suivi</div>
+        <div class="card-head">
+          <div class="card-title">Paramètres et suivi temporel V(H<sub>2</sub>)</div>
         </div>
 
-        <div class="equation-bar">
+        <div class="eq-box">
           Zn<sub>(s)</sub> + 2 H<sup>+</sup><sub>(aq)</sub> &longrightarrow; Zn<sup>2+</sup><sub>(aq)</sub> + H<sub>2(g)</sub>
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
+        <div class="ctrl">
+          <div class="ctrl-top">
             <span>Masse de zinc m(Zn) [M = 65,4 g&middot;mol<sup>&minus;1</sup>] :</span>
-            <span id="valGasM" class="control-value">0,20 g</span>
+            <span id="valGasM" class="ctrl-val">0,20 g</span>
           </div>
           <input type="range" id="sliderGasM" min="0.05" max="0.60" step="0.01" value="0.20" oninput="updateGasParams()">
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
+        <div class="ctrl">
+          <div class="ctrl-top">
             <span>Volume d'acide chlorhydrique V :</span>
-            <span id="valGasV" class="control-value">10 mL</span>
+            <span id="valGasV" class="ctrl-val">10 mL</span>
           </div>
           <input type="range" id="sliderGasV" min="5" max="30" step="1" value="10" oninput="updateGasParams()">
         </div>
 
-        <div class="control-block">
-          <div class="control-row">
+        <div class="ctrl">
+          <div class="ctrl-top">
             <span>Concentration molaire C :</span>
-            <span id="valGasC" class="control-value">2,0 mol&middot;L<sup>&minus;1</sup></span>
+            <span id="valGasC" class="ctrl-val">2,0 mol&middot;L<sup>&minus;1</sup></span>
           </div>
           <input type="range" id="sliderGasC" min="0.5" max="3.0" step="0.1" value="2.0" oninput="updateGasParams()">
         </div>
 
-        <div class="readout-grid">
-          <div class="readout">
-            <div class="readout-label">Avancement x(t)</div>
-            <div id="gasX" class="readout-val">0,00 mmol</div>
+        <div class="meters">
+          <div class="meter">
+            <div class="meter-lbl">Avancement x(t)</div>
+            <div id="gasX" class="meter-val">0,00 mmol</div>
           </div>
-          <div class="readout crimson">
-            <div class="readout-label">Volume V(H<sub>2</sub>)</div>
-            <div id="gasVol" class="readout-val" style="color:var(--crimson);">0,0 mL</div>
+          <div class="meter m-red">
+            <div class="meter-lbl">Volume V(H<sub>2</sub>)</div>
+            <div id="gasVol" class="meter-val" style="color:var(--crimson);">0,0 mL</div>
           </div>
-          <div class="readout green">
-            <div class="readout-label">Masse Zn restante</div>
-            <div id="gasMRem" class="readout-val" style="color:var(--green);">0,200 g</div>
+          <div class="meter m-green">
+            <div class="meter-lbl">Masse Zn restante</div>
+            <div id="gasMRem" class="meter-val" style="color:var(--green);">0,200 g</div>
           </div>
         </div>
 
-        <div id="gasSummary" class="observation-box"></div>
+        <canvas id="gasGraphCanvas" style="margin-top:2px;"></canvas>
+        <div id="gasNote" class="note-box"></div>
       </div>
     </div>
   </section>
@@ -663,13 +652,22 @@
 
 <script>
 /* =========================================================================
-   UTILITAIRES GÉNÉRAUX & COMPATIBILITÉ CANVAS
+   1. CONFIGURATION HAUTE DÉFINITION (HiDPI / RETINA) & PLEIN ÉCRAN
    ========================================================================= */
+function setupHiDPI(canvas, logicalW, logicalH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(logicalW * dpr);
+  canvas.height = Math.round(logicalH * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: logicalW, h: logicalH };
+}
+
 function fmt(val, dec = 2) {
   return val.toFixed(dec).replace('.', ',');
 }
 
-function drawRoundedRect(ctx, x, y, w, h, r) {
+function roundedRect(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
   ctx.moveTo(x + rad, y);
@@ -680,372 +678,343 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function toggleFullscreen() {
+  const doc = document;
+  const el = document.documentElement;
+  if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      Promise.resolve(req.call(el)).catch(() => {});
+    }
+  } else {
+    const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+    if (exit) {
+      Promise.resolve(exit.call(doc)).catch(() => {});
+    }
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  document.getElementById('txtFS').textContent = document.fullscreenElement ? 'Quitter plein écran' : 'Plein écran';
+});
+
 /* =========================================================================
-   SYNTHÈSE SONORE DE LABORATOIRE (WEB AUDIO API)
+   2. MOTEUR AUDIO RÉALISTE (WEB AUDIO API)
    ========================================================================= */
 let audioCtx = null;
-let audioEnabled = true;
+let audioOn = true;
 
 function getAudio() {
-  if (!audioEnabled) return null;
+  if (!audioOn) return null;
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (AC) audioCtx = new AC();
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 
 function toggleAudio() {
-  audioEnabled = !audioEnabled;
-  const btn = document.getElementById('btnAudio');
-  document.getElementById('iconAudioOn').style.display = audioEnabled ? 'inline' : 'none';
-  document.getElementById('iconAudioOff').style.display = audioEnabled ? 'none' : 'inline';
-  document.getElementById('audioLabel').textContent = audioEnabled ? 'Son activé' : 'Son coupé';
-  btn.classList.toggle('muted', !audioEnabled);
-  if (audioEnabled) getAudio();
+  audioOn = !audioOn;
+  document.getElementById('svgVolOn').style.display = audioOn ? 'inline' : 'none';
+  document.getElementById('svgVolOff').style.display = audioOn ? 'none' : 'inline';
+  document.getElementById('txtAudio').textContent = audioOn ? 'Son activé' : 'Son coupé';
+  document.getElementById('btnAudio').classList.toggle('muted', !audioOn);
+  if (audioOn) getAudio();
 }
 
-// Bruit de liquide versé dans un tube
-function soundPouring() {
+function playPourSound() {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const dur = 0.75;
+  const dur = 0.85;
   const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
   const data = buf.getChannelData(0);
   for (let i = 0; i < data.length; i++) {
     const env = Math.sin((i / data.length) * Math.PI);
-    data[i] = (Math.random() * 2 - 1) * env * 0.25;
+    data[i] = (Math.random() * 2 - 1) * env * 0.24;
   }
   const src = ctx.createBufferSource();
   src.buffer = buf;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(650, now);
-  filter.frequency.exponentialRampToValueAtTime(1450, now + dur);
-  filter.Q.setValueAtTime(2.5, now);
-
-  const gain = ctx.createGain();
-  gain.gain.setValueAtTime(0.35, now);
-
-  src.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(620, now);
+  bp.frequency.exponentialRampToValueAtTime(1580, now + dur);
+  bp.Q.setValueAtTime(2.6, now);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.38, now);
+  src.connect(bp); bp.connect(g); g.connect(ctx.destination);
   src.start(now);
 }
 
-// Effervescence réaliste (bulle discrète)
-function soundFizzBubble(intensity = 0.045) {
+function playFizz(vol = 0.04) {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const f = 500 + Math.random() * 900;
+  const g = ctx.createGain();
+  const f = 550 + Math.random() * 950;
   osc.type = 'sine';
   osc.frequency.setValueAtTime(f, now);
-  osc.frequency.exponentialRampToValueAtTime(f * 1.9, now + 0.032);
-
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.linearRampToValueAtTime(intensity, now + 0.006);
-  gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.035);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.04);
+  osc.frequency.exponentialRampToValueAtTime(f * 1.85, now + 0.028);
+  g.gain.setValueAtTime(0.001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0005, now + 0.032);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.036);
 }
 
-// Bruit sourd de bouchon en caoutchouc qui ferme / s'ouvre
-function soundStopper(closing = true) {
+function playStopper(closing) {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+  const g = ctx.createGain();
   osc.type = 'sine';
-  if (closing) {
-    osc.frequency.setValueAtTime(210, now);
-    osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
-  } else {
-    osc.frequency.setValueAtTime(140, now);
-    osc.frequency.exponentialRampToValueAtTime(420, now + 0.065);
-  }
-  gain.gain.setValueAtTime(0.26, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.095);
+  osc.frequency.setValueAtTime(closing ? 200 : 145, now);
+  osc.frequency.exponentialRampToValueAtTime(closing ? 88 : 440, now + 0.075);
+  g.gain.setValueAtTime(0.26, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.09);
 }
 
-// Détonation caractéristique "POP !" du dihydrogène H2 dans un tube à essais
-function soundHydrogenPop() {
+function playPopH2() {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  // Onde acoustique du tube (résonance grave qui claque)
+  // Résonance acoustique du tube à essais (aboiement / pop caractéristique de H2)
   const osc = ctx.createOscillator();
-  const oscG = ctx.createGain();
+  const og = ctx.createGain();
   osc.type = 'triangle';
-  osc.frequency.setValueAtTime(410, now);
-  osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
-  oscG.gain.setValueAtTime(0.75, now);
-  oscG.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-  osc.connect(oscG);
-  oscG.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.17);
+  osc.frequency.setValueAtTime(460, now);
+  osc.frequency.exponentialRampToValueAtTime(55, now + 0.13);
+  og.gain.setValueAtTime(0.8, now);
+  og.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+  osc.connect(og); og.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.16);
 
-  // Souffle d'inflammation rapide
+  // Impulsion d'inflammation
   const len = Math.floor(ctx.sampleRate * 0.14);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-  const data = buf.getChannelData(0);
+  const d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+    d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.024));
   }
-  const noise = ctx.createBufferSource();
-  noise.buffer = buf;
-  const filt = ctx.createBiquadFilter();
-  filt.type = 'bandpass';
-  filt.frequency.setValueAtTime(1100, now);
-  filt.Q.setValueAtTime(0.9, now);
-  const nGain = ctx.createGain();
-  nGain.gain.setValueAtTime(0.65, now);
-  nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-
-  noise.connect(filt);
-  filt.connect(nGain);
-  nGain.connect(ctx.destination);
-  noise.start(now);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(1150, now);
+  bp.Q.setValueAtTime(0.85, now);
+  const ng = ctx.createGain();
+  ng.gain.setValueAtTime(0.68, now);
+  ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+  src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+  src.start(now);
 }
 
-// Goutte de pipette
-function soundPipetteDrop() {
+function playDrop() {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+  const g = ctx.createGain();
   osc.type = 'sine';
-  osc.frequency.setValueAtTime(620, now);
-  osc.frequency.exponentialRampToValueAtTime(1320, now + 0.055);
-  gain.gain.setValueAtTime(0.14, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.07);
+  osc.frequency.setValueAtTime(640, now);
+  osc.frequency.exponentialRampToValueAtTime(1380, now + 0.052);
+  g.gain.setValueAtTime(0.14, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.065);
 }
 
-// Léger clic discret pour les ajustements d'avancement
-function soundSoftTick(pitch = 480) {
+function playTick(freq = 480) {
   const ctx = getAudio();
   if (!ctx) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+  const g = ctx.createGain();
   osc.type = 'sine';
-  osc.frequency.setValueAtTime(pitch, now);
-  gain.gain.setValueAtTime(0.05, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.05);
+  osc.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(0.045, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.045);
 }
 
 /* =========================================================================
-   NAVIGATION ONGLETS
+   3. NAVIGATION ONGLETS
    ========================================================================= */
 let activeTab = 0;
-function switchTab(index) {
-  activeTab = index;
-  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === index));
-  document.querySelectorAll('.section-panel').forEach((p, i) => p.classList.toggle('active', i === index));
-  if (index !== 1) {
+function switchTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  if (idx !== 1) {
     microPlaying = false;
     updateMicroPlayBtn();
   }
 }
 
 /* =========================================================================
-   DESSIN RÉALISTE DE VERRERIE DE LABORATOIRE
+   4. RENDU RÉALISTE DE PAILLASSE & VERRERIE
    ========================================================================= */
-function drawLabBackdrop(ctx, w, h, benchY) {
-  // Mur clair de laboratoire avec légère vignette
-  const wallGrad = ctx.createLinearGradient(0, 0, 0, benchY);
-  wallGrad.addColorStop(0, '#F5F8FB');
-  wallGrad.addColorStop(1, '#E8EEF5');
-  ctx.fillStyle = wallGrad;
+function drawBackdrop(ctx, w, h, benchY) {
+  const wall = ctx.createLinearGradient(0, 0, 0, benchY);
+  wall.addColorStop(0, '#F6F9FC');
+  wall.addColorStop(1, '#E6EDF5');
+  ctx.fillStyle = wall;
   ctx.fillRect(0, 0, w, benchY);
 
-  // Carrelage très discret sur le mur du fond
-  ctx.strokeStyle = 'rgba(180, 196, 214, 0.25)';
+  // Carrelage mural subtil
+  ctx.strokeStyle = 'rgba(175, 193, 212, 0.24)';
   ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += 48) {
+  for (let x = 0; x < w; x += 52) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, benchY); ctx.stroke();
   }
-  for (let y = 0; y < benchY; y += 48) {
+  for (let y = 0; y < benchY; y += 52) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
   }
 
-  // Paillasse (surface de travail en stratifié gris-ardoise)
-  const benchGrad = ctx.createLinearGradient(0, benchY, 0, h);
-  benchGrad.addColorStop(0, '#D4DCE5');
-  benchGrad.addColorStop(0.18, '#C3CDD8');
-  benchGrad.addColorStop(1, '#B3BFCB');
-  ctx.fillStyle = benchGrad;
+  // Paillasse en grès / résine grise
+  const bench = ctx.createLinearGradient(0, benchY, 0, h);
+  bench.addColorStop(0, '#D4DCE6');
+  bench.addColorStop(0.14, '#C3CDD9');
+  bench.addColorStop(1, '#AEBAC8');
+  ctx.fillStyle = bench;
   ctx.fillRect(0, benchY, w, h - benchY);
 
-  ctx.strokeStyle = '#9AA8B8';
+  ctx.strokeStyle = '#92A2B5';
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, benchY);
-  ctx.lineTo(w, benchY);
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, benchY); ctx.lineTo(w, benchY); ctx.stroke();
 }
 
-function drawRealisticTube(ctx, cx, bottomY, width, height, liquidRGBA, liquidHeight, gasTrapFrac = 0) {
-  const r = width / 2;
+function drawGlassTube(ctx, cx, bottomY, w, h, liquidRGBA, liquidH, gasFrac = 0, mistFrac = 0) {
+  const r = w / 2;
   const left = cx - r;
-  const top = bottomY - height;
+  const top = bottomY - h;
 
-  // Ombre douce sous le tube
-  ctx.fillStyle = 'rgba(30, 50, 75, 0.14)';
+  // Ombre au sol
+  ctx.fillStyle = 'rgba(20, 40, 65, 0.14)';
   ctx.beginPath();
-  ctx.ellipse(cx, bottomY + 5, r * 0.85, 5, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, bottomY + 4, r * 0.85, 4.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Fond verre légèrement teinté
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(left, top);
   ctx.lineTo(left, bottomY - r);
   ctx.arc(cx, bottomY - r, r, Math.PI, 0, true);
-  ctx.lineTo(left + width, top);
+  ctx.lineTo(left + w, top);
   ctx.closePath();
-  const glassBg = ctx.createLinearGradient(left, 0, left + width, 0);
-  glassBg.addColorStop(0, 'rgba(225, 238, 250, 0.55)');
-  glassBg.addColorStop(0.3, 'rgba(255, 255, 255, 0.72)');
-  glassBg.addColorStop(0.75, 'rgba(232, 242, 252, 0.35)');
-  glassBg.addColorStop(1, 'rgba(195, 214, 232, 0.6)');
-  ctx.fillStyle = glassBg;
+
+  // Paroi verre translucide
+  const gGrad = ctx.createLinearGradient(left, 0, left + w, 0);
+  gGrad.addColorStop(0, 'rgba(218, 234, 248, 0.52)');
+  gGrad.addColorStop(0.28, 'rgba(255, 255, 255, 0.72)');
+  gGrad.addColorStop(0.75, 'rgba(228, 240, 250, 0.34)');
+  gGrad.addColorStop(1, 'rgba(188, 208, 228, 0.58)');
+  ctx.fillStyle = gGrad;
   ctx.fill();
 
-  // Clip à l'intérieur du tube pour le liquide et le gaz accumulé
   ctx.clip();
 
-  // Gaz H2 accumulé (brume gris-bleutée translucide en haut du tube)
-  if (gasTrapFrac > 0.02) {
-    const liqTop = bottomY - liquidHeight;
-    const gasGrad = ctx.createLinearGradient(0, top, 0, liqTop);
-    gasGrad.addColorStop(0, `rgba(175, 212, 240, ${0.52 * gasTrapFrac})`);
-    gasGrad.addColorStop(0.65, `rgba(198, 226, 248, ${0.30 * gasTrapFrac})`);
-    gasGrad.addColorStop(1, `rgba(215, 235, 252, ${0.06 * gasTrapFrac})`);
-    ctx.fillStyle = gasGrad;
-    ctx.fillRect(left, top, width, liqTop - top);
+  // Gaz H2 accumulé dans la partie supérieure
+  if (gasFrac > 0.02) {
+    const liqTop = bottomY - liquidH;
+    const h2g = ctx.createLinearGradient(0, top, 0, liqTop);
+    h2g.addColorStop(0, `rgba(166, 208, 240, ${0.56 * gasFrac})`);
+    h2g.addColorStop(0.65, `rgba(195, 224, 246, ${0.30 * gasFrac})`);
+    h2g.addColorStop(1, `rgba(215, 235, 250, ${0.05 * gasFrac})`);
+    ctx.fillStyle = h2g;
+    ctx.fillRect(left, top, w, liqTop - top);
   }
 
-  // Liquide avec ménisque réaliste
-  if (liquidHeight > 1) {
-    const liqTop = bottomY - liquidHeight;
-    ctx.fillStyle = liquidRGBA;
-    ctx.fillRect(left, liqTop, width, liquidHeight + 4);
+  // Buée de condensation (réaction exothermique ou combustion H2 -> H2O)
+  if (mistFrac > 0.02) {
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.42 * mistFrac})`;
+    for (let i = 0; i < 18; i++) {
+      const mx = left + 6 + ((i * 17) % (w - 12));
+      const my = top + 14 + ((i * 23) % 72);
+      ctx.beginPath();
+      ctx.arc(mx, my, 1.3 + (i % 3) * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
-    // Ménisque concave en surface
+  // Liquide + ménisque réaliste
+  if (liquidH > 1) {
+    const liqTop = bottomY - liquidH;
+    ctx.fillStyle = liquidRGBA;
+    ctx.fillRect(left, liqTop, w, liquidH + 4);
+
+    // Ombre légère au fond du liquide
+    const depthGrad = ctx.createLinearGradient(0, liqTop, 0, bottomY);
+    depthGrad.addColorStop(0, 'rgba(255,255,255,0.12)');
+    depthGrad.addColorStop(1, 'rgba(15,40,30,0.14)');
+    ctx.fillStyle = depthGrad;
+    ctx.fillRect(left, liqTop, w, liquidH);
+
+    // Ménisque concave
     ctx.beginPath();
     ctx.ellipse(cx, liqTop, r - 1, 4.2, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(100, 145, 185, 0.45)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(85, 132, 175, 0.5)';
+    ctx.lineWidth = 1.1;
     ctx.stroke();
   }
   ctx.restore();
 
-  // Reflets spéculaires verticaux du verre
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  // Reflets spéculaires du verre
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(left + 7, top + 8);
   ctx.lineTo(left + 7, bottomY - r - 4);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(left + width - 7, top + 12);
-  ctx.lineTo(left + width - 7, bottomY - r - 6);
+  ctx.moveTo(left + w - 7, top + 10);
+  ctx.lineTo(left + w - 7, bottomY - r - 6);
   ctx.stroke();
 
-  // Contour verre + rebord évasé
+  // Contour en verre + bord évasé
   ctx.beginPath();
   ctx.moveTo(left - 3, top);
   ctx.quadraticCurveTo(left, top + 2, left, top + 6);
   ctx.lineTo(left, bottomY - r);
   ctx.arc(cx, bottomY - r, r, Math.PI, 0, true);
-  ctx.lineTo(left + width, top + 6);
-  ctx.quadraticCurveTo(left + width, top + 2, left + width + 3, top);
-  ctx.strokeStyle = '#3A5878';
-  ctx.lineWidth = 2.2;
+  ctx.lineTo(left + w, top + 6);
+  ctx.quadraticCurveTo(left + w, top + 2, left + w + 3, top);
+  ctx.strokeStyle = '#365575';
+  ctx.lineWidth = 2.1;
   ctx.stroke();
 
-  // Ouverture elliptique en haut
   ctx.beginPath();
-  ctx.ellipse(cx, top, r + 3, 4, 0, 0, Math.PI * 2);
-  ctx.strokeStyle = '#4E6F91';
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-}
-
-function drawWoodenRack(ctx, x, y, w, h) {
-  // Barre arrière du portoir en bois
-  const woodDark = ctx.createLinearGradient(x, y, x, y + h);
-  woodDark.addColorStop(0, '#B98452');
-  woodDark.addColorStop(1, '#8C5C31');
-  ctx.fillStyle = woodDark;
-  drawRoundedRect(ctx, x, y, w, 14, 3);
-  ctx.fill();
-  ctx.strokeStyle = '#6E4521';
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  // Montants latéraux
-  ctx.fillStyle = '#9D6B3C';
-  ctx.fillRect(x + 12, y + 14, 12, h - 24);
-  ctx.fillRect(x + w - 24, y + 14, 12, h - 24);
-
-  // Socle inférieur du portoir
-  const baseGrad = ctx.createLinearGradient(x, y + h - 14, x, y + h);
-  baseGrad.addColorStop(0, '#C79361');
-  baseGrad.addColorStop(1, '#936236');
-  ctx.fillStyle = baseGrad;
-  drawRoundedRect(ctx, x - 4, y + h - 14, w + 8, 14, 3);
-  ctx.fill();
-  ctx.strokeStyle = '#6E4521';
+  ctx.ellipse(cx, top, r + 3, 3.8, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = '#4B6E91';
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 }
 
 /* =========================================================================
-   AXE I : EXPÉRIENCE FER + ACIDE CHLORHYDRIQUE, GAZ, BOUCHON & FLAMME
+   5. AXE I : EXPÉRIENCE FER + ACIDE CHLORHYDRIQUE, GAZ, BOUCHON & FLAMME
    ========================================================================= */
-const labCanvas = document.getElementById('labCanvas');
-const labCtx = labCanvas.getContext('2d');
+const labView = setupHiDPI(document.getElementById('labCanvas'), 680, 415);
 
-// Grains de fer pré-générés pour un aspect naturel
-const ironGrains = [];
-for (let i = 0; i < 42; i++) {
-  ironGrains.push({
-    dx: (Math.random() - 0.5) * 34,
-    dy: Math.random() * 14,
-    r: 1.8 + Math.random() * 2.2,
-    shade: 55 + Math.floor(Math.random() * 45)
+// Poudre de fer réaliste (grains irréguliers)
+const feGrains = [];
+for (let i = 0; i < 55; i++) {
+  feGrains.push({
+    dx: (Math.random() - 0.5) * 38,
+    dy: Math.random() * 15,
+    r: 1.6 + Math.random() * 2.1,
+    tone: 52 + Math.floor(Math.random() * 48)
   });
 }
 
@@ -1053,102 +1022,110 @@ let lab = {};
 
 function resetLab() {
   lab = {
-    acidPoured: false,
-    pouringTimer: 0,       // animation du liquide versé
-    liquidHeight: 0,       // 0 -> 122
-    progress: 0,           // 0 -> 1
-    isClosed: false,       // état du bouchon
-    stopperPos: 0,         // 0 (rangé en haut) -> 1 (enfoncé sur le tube)
-    trappedGas: 0,         // 0 -> 1 (quantité de H2 accumulée dans le tube)
-    bubbles: [],           // bulles dans le liquide
-    gasPlumes: [],         // particules/volutes de gaz H2 qui s'échappent ou tourbillonnent
-    flameAnim: 0,          // 0 (inactif), >0 (approche et test flamme)
-    popFlash: 0,           // flash de combustion "POP !"
-    poppedOnce: false,
-    agDropY: 0,
-    agPrecip: 0,
-    naohDropY: 0,
-    naohPrecip: 0,
-    lastBubbleAudio: 0
+    poured: false,
+    pourAnim: 0,        // 0 -> 1 (flacon qui se lève, s'incline, verse puis se repose)
+    bottlePhase: 0,     // 0: repos, 1: monte/verse, 2: redescend
+    liquidH: 0,         // 0 -> 128
+    tChem: 0,           // temps chimique pour cinétique réaliste 1 - e^(-kt)
+    progress: 0,        // 0 -> 1
+    isClosed: false,
+    stopperT: 0,        // 0 (posé sur paillasse) -> 1 (enfoncé sur le tube)
+    trappedGas: 0,      // 0 -> 1
+    mistLevel: 0,       // condensation intérieure
+    bubbles: [],
+    plumes: [],
+    foam: [],
+    flameAnim: 0,
+    popFlash: 0,
+    agDrops: [],
+    agParticles: [],
+    naohDrops: [],
+    naohParticles: [],
+    lastFizzAudio: 0
   };
 
   document.getElementById('btnPour').disabled = false;
   document.getElementById('btnStopper').disabled = true;
   document.getElementById('btnStopper').textContent = '2. Boucher le tube';
   document.getElementById('btnFlame').disabled = true;
-  document.getElementById('btnTestAg').disabled = true;
-  document.getElementById('btnTestNaOH').disabled = true;
+  document.getElementById('btnAg').disabled = true;
+  document.getElementById('btnNaOH').disabled = true;
 
-  setLabBadge('État initial', 'pill-neutral');
+  setPill('labPill', 'État initial', 'pill-navy');
   document.getElementById('valPH').textContent = '2,35';
   document.getElementById('valTemp').textContent = '20,0 °C';
-  document.getElementById('valGasTrap').textContent = '0 %';
-  setLabJournal(
-    '<strong>État initial :</strong> De la poudre de fer grise <b>Fe<sub>(s)</sub></b> repose au fond du tube à essais. Versez l\'acide chlorhydrique pour observer le début de la transformation chimique.',
+  document.getElementById('valGasPct').textContent = '0 %';
+  setNote(
+    'labNote',
+    '<strong>État initial :</strong> De la poudre de fer gris <b>Fe<sub>(s)</sub></b> repose au fond du tube réactionnel. Le flacon d\'acide chlorhydrique <b>(H<sup>+</sup> + Cl<sup>&minus;</sup>)</b> est prêt à être versé.',
     ''
   );
 }
 
-function setLabBadge(text, cls) {
-  const el = document.getElementById('labBadge');
-  el.textContent = text;
-  el.className = 'status-pill ' + cls;
+function setPill(id, txt, cls) {
+  const el = document.getElementById(id);
+  el.textContent = txt;
+  el.className = 'pill ' + cls;
 }
 
-function setLabJournal(html, cls) {
-  const el = document.getElementById('labJournal');
-  el.className = 'observation-box ' + cls;
+function setNote(id, html, cls) {
+  const el = document.getElementById(id);
+  el.className = 'note-box ' + cls;
   el.innerHTML = html;
 }
 
 function actionPourAcid() {
   getAudio();
-  if (lab.acidPoured) return;
-  lab.acidPoured = true;
-  lab.pouringTimer = 48;
-  soundPouring();
+  if (lab.poured) return;
+  lab.poured = true;
+  lab.bottlePhase = 1;
+  lab.pourAnim = 0;
+  playPourSound();
 
   document.getElementById('btnPour').disabled = true;
   document.getElementById('btnStopper').disabled = false;
   document.getElementById('btnFlame').disabled = false;
 
-  setLabBadge('Transformation en cours', 'pill-active');
-  setLabJournal(
-    '<strong>Réaction en cours :</strong> Une vive effervescence apparaît immédiatement et un gaz incolore se dégage au-dessus de la solution. <b>Bouchez le tube</b> pour emprisonner ce gaz avant de le tester à la flamme.',
+  setPill('labPill', 'Effervescence en cours', 'pill-amber');
+  setNote(
+    'labNote',
+    '<strong>Réaction en cours :</strong> Une effervescence vive démarre immédiatement au contact du fer et un dégagement gazeux s\'échappe du tube. Cliquez sur <b>« 2. Boucher le tube »</b> pour emprisonner le gaz avant le test à la flamme.',
     'warn'
   );
 }
 
 function actionToggleStopper() {
   getAudio();
-  if (!lab.acidPoured) return;
-
+  if (!lab.poured) return;
   lab.isClosed = !lab.isClosed;
-  soundStopper(lab.isClosed);
+  playStopper(lab.isClosed);
 
   const btnStop = document.getElementById('btnStopper');
   const btnFlame = document.getElementById('btnFlame');
 
   if (lab.isClosed) {
     btnStop.textContent = '2. Retirer le bouchon';
-    btnFlame.disabled = true; // Impossible d'approcher la flamme tant que le tube est bouché
-    setLabBadge('Tube bouché — accumulation de H₂', 'pill-active');
-    setLabJournal(
-      '<strong>Tube fermé :</strong> Le bouchon empêche le gaz de s\'échapper dans l\'air. Observez le gaz qui s\'accumule dans la partie supérieure du tube. Lorsque l\'accumulation est suffisante, <b>retirez le bouchon</b> puis <b>approchez la flamme</b>.',
+    btnFlame.disabled = true;
+    setPill('labPill', 'Tube bouché — accumulation de H₂', 'pill-amber');
+    setNote(
+      'labNote',
+      '<strong>Tube fermé :</strong> Le bouchon en caoutchouc empêche le gaz léger de s\'échapper. Observez l\'accumulation dans la partie supérieure du tube ; dès que le taux atteint au moins 35 %, <b>retirez le bouchon</b> puis <b>approchez la flamme</b>.',
       'warn'
     );
   } else {
     btnStop.textContent = '2. Boucher le tube';
     btnFlame.disabled = false;
-    setLabBadge('Tube débouché — prêt pour la flamme', 'pill-neutral');
-    if (lab.trappedGas > 0.30) {
-      setLabJournal(
-        '<strong>Bouchon retiré :</strong> Le gaz accumulé commence lentement à sortir du tube. <b>Approchez rapidement la flamme</b> de l\'ouverture du tube pour l\'identifier !',
+    setPill('labPill', 'Tube débouché — prêt pour la flamme', 'pill-navy');
+    if (lab.trappedGas >= 0.30) {
+      setNote(
+        'labNote',
+        '<strong>Bouchon retiré :</strong> Le gaz accumulé commence à s\'échapper vers le haut. <b>Approchez rapidement la flamme</b> de l\'ouverture du tube pour réaliser le test d\'identification !',
         'warn'
       );
     } else {
-      setLabJournal(
-        '<strong>Bouchon retiré :</strong> Très peu de gaz avait été accumulé. Refermez le tube quelques secondes pour piéger davantage de gaz avant le test à la flamme.',
+      setNote(
+        'labNote',
+        '<strong>Bouchon retiré :</strong> Le gaz piégé est encore insuffisant. Refermez le tube quelques secondes pour accumuler davantage de dihydrogène.',
         ''
       );
     }
@@ -1157,22 +1134,24 @@ function actionToggleStopper() {
 
 function actionFlameTest() {
   getAudio();
-  if (!lab.acidPoured || lab.isClosed) return;
+  if (!lab.poured || lab.isClosed) return;
+  lab.flameAnim = 90;
 
-  lab.flameAnim = 85;
-  if (lab.trappedGas >= 0.28) {
-    lab.popFlash = 38;
+  if (lab.trappedGas >= 0.25) {
+    lab.popFlash = 44;
     lab.trappedGas = 0;
-    lab.poppedOnce = true;
-    soundHydrogenPop();
-    setLabBadge('Gaz identifié : H₂', 'pill-alert');
-    setLabJournal(
-      '<strong>Détonation (« POP ! ») :</strong> Le gaz emprisonné dans le tube s\'enflamme instantanément à l\'approche de la flamme. Ce test caractéristique prouve que le gaz produit est le <b>dihydrogène H<sub>2(g)</sub></b>.',
+    lab.mistLevel = Math.min(1, lab.mistLevel + 0.55); // H2 + O2 -> buée d'eau sur le verre
+    playPopH2();
+    setPill('labPill', 'Test positif : H₂ identifié', 'pill-red');
+    setNote(
+      'labNote',
+      '<strong>Détonation (« POP ! ») :</strong> Le mélange air–gaz s\'enflamme à l\'approche de la bûchette avec un claquement sec et une légère buée sur le verre. Le gaz formé est bien le <b>dihydrogène H<sub>2(g)</sub></b>.',
       'pop'
     );
   } else {
-    setLabJournal(
-      '<strong>Aucune détonation observée :</strong> Le gaz dégagé s\'est dispersé dans l\'air car le tube était ouvert (ou débouché depuis trop longtemps). Cliquez sur <b>« Boucher le tube »</b> pendant quelques secondes, retirez le bouchon, puis approchez la flamme.',
+    setNote(
+      'labNote',
+      '<strong>Aucune détonation :</strong> Sans bouchage préalable (ou après un délai trop long), le dihydrogène, très léger, s\'est dispersé dans l\'air. Cliquez sur <b>« Boucher le tube »</b>, attendez quelques secondes, retirez le bouchon puis approchez la flamme.',
       ''
     );
   }
@@ -1180,448 +1159,556 @@ function actionFlameTest() {
 
 function actionTestAg() {
   getAudio();
-  soundPipetteDrop();
-  setTimeout(soundPipetteDrop, 170);
-  lab.agDropY = 66;
-  if (lab.agPrecip < 0.05) lab.agPrecip = 0.05;
-  setLabJournal(
-    '<strong>Tube 1 (ajout de nitrate d\'argent) :</strong> Formation d\'un <b>précipité blanc</b>. Les ions chlorure <b>Cl<sup>&minus;</sup><sub>(aq)</sub></b> sont toujours présents en fin de réaction : ce sont des <b>espèces spectatrices</b>.',
+  playDrop();
+  setTimeout(playDrop, 160);
+  lab.agDrops.push({ y: 78 }, { y: 58 });
+  // Générer des flocons blancs de AgCl qui sédimentent dans le Tube 1
+  for (let i = 0; i < 42; i++) {
+    lab.agParticles.push({
+      x: 416 + (Math.random() - 0.5) * 34,
+      y: 225 + Math.random() * 48,
+      vy: 0.12 + Math.random() * 0.25,
+      r: 2.2 + Math.random() * 3.4,
+      alpha: 0
+    });
+  }
+  setNote(
+    'labNote',
+    '<strong>Tube 1 (+ Nitrate d\'argent) :</strong> Apparition d\'un <b>précipité blanc cailleboté</b> qui décante lentement. Les ions chlorure <b>Cl<sup>&minus;</sup><sub>(aq)</sub></b> n\'ont pas réagi : ce sont des <b>espèces spectatrices</b>.',
     'ok'
   );
 }
 
 function actionTestNaOH() {
   getAudio();
-  soundPipetteDrop();
-  setTimeout(soundPipetteDrop, 170);
-  lab.naohDropY = 66;
-  if (lab.naohPrecip < 0.05) lab.naohPrecip = 0.05;
-  setLabJournal(
-    '<strong>Tube 2 (ajout de soude) :</strong> Formation d\'un <b>précipité vert</b> d\'hydroxyde de fer II. Ce test confirme l\'apparition des <b>ions fer II Fe<sup>2+</sup><sub>(aq)</sub></b> dans la solution finale.',
+  playDrop();
+  setTimeout(playDrop, 160);
+  lab.naohDrops.push({ y: 78 }, { y: 58 });
+  // Générer des flocons vert foncé de Fe(OH)2 qui sédimentent dans le Tube 2
+  for (let i = 0; i < 45; i++) {
+    lab.naohParticles.push({
+      x: 562 + (Math.random() - 0.5) * 34,
+      y: 225 + Math.random() * 48,
+      vy: 0.1 + Math.random() * 0.22,
+      r: 2.4 + Math.random() * 3.6,
+      alpha: 0
+    });
+  }
+  setNote(
+    'labNote',
+    '<strong>Tube 2 (+ Soude) :</strong> Formation d\'un <b>précipité gélatineux vert</b> d\'hydroxyde de fer II. Ce test caractérise la formation des <b>ions fer II Fe<sup>2+</sup><sub>(aq)</sub></b>.',
     'ok'
   );
 }
 
-function drawPipette(ctx, cx, topY, label) {
-  // Poire en caoutchouc
-  ctx.fillStyle = '#C96A3B';
+function drawAcidBottle(ctx, x, y, angle) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+
+  // Corps du flacon en verre ambré clair / transparent
+  const bGrad = ctx.createLinearGradient(-24, 0, 24, 0);
+  bGrad.addColorStop(0, 'rgba(205, 224, 240, 0.85)');
+  bGrad.addColorStop(0.35, 'rgba(248, 252, 255, 0.92)');
+  bGrad.addColorStop(1, 'rgba(182, 204, 224, 0.85)');
+  ctx.fillStyle = bGrad;
+  ctx.strokeStyle = '#365575';
+  ctx.lineWidth = 1.8;
+
+  // Silhouette flacon de réactif
+  ctx.beginPath();
+  ctx.moveTo(-9, -46);
+  ctx.lineTo(-9, -32);
+  ctx.quadraticCurveTo(-22, -24, -22, -10);
+  ctx.lineTo(-22, 34);
+  ctx.quadraticCurveTo(-22, 40, -16, 40);
+  ctx.lineTo(16, 40);
+  ctx.quadraticCurveTo(22, 40, 22, 34);
+  ctx.lineTo(22, -10);
+  ctx.quadraticCurveTo(22, -24, 9, -32);
+  ctx.lineTo(9, -46);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Liquide à l'intérieur du flacon
+  ctx.fillStyle = 'rgba(188, 224, 248, 0.55)';
+  ctx.fillRect(-20, -4, 40, 42);
+
+  // Étiquette blanche de laboratoire
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#B0C0D0';
+  ctx.lineWidth = 1;
+  roundedRect(ctx, -18, -6, 36, 30, 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#B42318';
+  ctx.font = '700 10px -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('HCl', 0, 6);
+  ctx.fillStyle = '#334155';
+  ctx.font = '600 7.5px -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('H⁺ + Cl⁻', 0, 17);
+
+  ctx.restore();
+}
+
+function drawPipetteRealistic(ctx, cx, topY, title) {
+  // Poire rouge-brique
+  ctx.fillStyle = '#C45D35';
   ctx.beginPath();
   ctx.ellipse(cx, topY + 10, 7, 11, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#7C3E1F';
+  ctx.strokeStyle = '#7C351B';
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Corps en verre de la pipette
-  ctx.fillStyle = 'rgba(235, 246, 255, 0.85)';
+  // Tube en verre effilé
+  ctx.fillStyle = 'rgba(235, 246, 255, 0.88)';
   ctx.beginPath();
   ctx.moveTo(cx - 4.5, topY + 20);
   ctx.lineTo(cx - 4.5, topY + 42);
-  ctx.lineTo(cx - 1.5, topY + 56);
-  ctx.lineTo(cx + 1.5, topY + 56);
+  ctx.lineTo(cx - 1.5, topY + 58);
+  ctx.lineTo(cx + 1.5, topY + 58);
   ctx.lineTo(cx + 4.5, topY + 42);
   ctx.lineTo(cx + 4.5, topY + 20);
   ctx.closePath();
   ctx.fill();
-  ctx.strokeStyle = '#3B5C7D';
+  ctx.strokeStyle = '#365575';
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  ctx.fillStyle = '#1E3A5F';
+  // Liquide dans la pipette
+  ctx.fillStyle = 'rgba(155, 206, 245, 0.65)';
+  ctx.beginPath();
+  ctx.moveTo(cx - 3.5, topY + 34);
+  ctx.lineTo(cx - 1.2, topY + 56);
+  ctx.lineTo(cx + 1.2, topY + 56);
+  ctx.lineTo(cx + 3.5, topY + 34);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#1B365D';
   ctx.font = '600 11px -apple-system, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(label, cx, topY - 4);
-}
-
-function drawPrecipitateCloud(ctx, cx, bottomY, amount, fillHex, strokeHex) {
-  if (amount <= 0) return;
-  const s = Math.min(1, amount);
-  ctx.save();
-  ctx.globalAlpha = 0.88 * s;
-  ctx.fillStyle = fillHex;
-  ctx.strokeStyle = strokeHex;
-  ctx.lineWidth = 1;
-
-  const blobs = [
-    { dx: 0, dy: -46, rx: 14, ry: 20 },
-    { dx: -9, dy: -32, rx: 10, ry: 13 },
-    { dx: 9, dy: -36, rx: 10, ry: 14 },
-    { dx: -4, dy: -60, rx: 9, ry: 11 },
-    { dx: 6, dy: -56, rx: 8, ry: 11 }
-  ];
-  blobs.forEach(b => {
-    ctx.beginPath();
-    ctx.ellipse(cx + b.dx * s, bottomY + b.dy, b.rx * s, b.ry * s, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  });
-  ctx.restore();
+  ctx.fillText(title, cx, topY - 4);
 }
 
 function updateAndDrawLab(ts) {
-  const ctx = labCtx;
-  ctx.clearRect(0, 0, labCanvas.width, labCanvas.height);
+  const { ctx, w, h } = labView;
+  ctx.clearRect(0, 0, w, h);
 
-  // Décor de paillasse réaliste
-  drawLabBackdrop(ctx, labCanvas.width, labCanvas.height, 318);
+  // Paillasse réaliste
+  drawBackdrop(ctx, w, h, 342);
 
-  // Portoir en bois accueillant les 3 tubes
-  drawWoodenRack(ctx, 52, 232, 516, 98);
+  // Portoir en bois arrière (accueille les 3 tubes)
+  const rackX = 165, rackY = 248, rackW = 455, rackH = 104;
+  const woodBack = ctx.createLinearGradient(0, rackY, 0, rackY + 14);
+  woodBack.addColorStop(0, '#B5804D');
+  woodBack.addColorStop(1, '#85552B');
+  ctx.fillStyle = woodBack;
+  roundedRect(ctx, rackX, rackY, rackW, 13, 3);
+  ctx.fill();
+  ctx.strokeStyle = '#653E1C';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
 
-  // --- MISE À JOUR PHYSIQUE ---
-  if (lab.pouringTimer > 0) {
-    lab.pouringTimer--;
-    lab.liquidHeight = Math.min(122, lab.liquidHeight + 2.6);
+  // Montants verticaux du portoir
+  ctx.fillStyle = '#976638';
+  ctx.fillRect(rackX + 12, rackY + 13, 12, rackH - 25);
+  ctx.fillRect(rackX + rackW - 24, rackY + 13, 12, rackH - 25);
+
+  // Socle du portoir
+  const woodBase = ctx.createLinearGradient(0, rackY + rackH - 14, 0, rackY + rackH);
+  woodBase.addColorStop(0, '#C5905D');
+  woodBase.addColorStop(1, '#8E5E32');
+  ctx.fillStyle = woodBase;
+  roundedRect(ctx, rackX - 5, rackY + rackH - 14, rackW + 10, 14, 3);
+  ctx.fill();
+  ctx.strokeStyle = '#653E1C';
+  ctx.stroke();
+
+  // --- ANIMATION FLACON HCl ---
+  let bottleX = 64, bottleY = 304, bottleAng = 0;
+  let pouringStream = false;
+  if (lab.bottlePhase === 1) {
+    lab.pourAnim = Math.min(1, lab.pourAnim + 0.018);
+    const p = lab.pourAnim;
+    if (p < 0.30) {
+      const k = p / 0.30;
+      bottleX = 64 + k * 116;
+      bottleY = 304 - k * 234;
+      bottleAng = k * 1.18;
+    } else if (p < 0.78) {
+      bottleX = 180;
+      bottleY = 70;
+      bottleAng = 1.18;
+      pouringStream = true;
+      lab.liquidH = Math.min(126, lab.liquidH + 3.2);
+    } else {
+      const k = (p - 0.78) / 0.22;
+      bottleX = 180 - k * 116;
+      bottleY = 70 + k * 234;
+      bottleAng = 1.18 * (1 - k);
+    }
+    if (lab.pourAnim >= 1) lab.bottlePhase = 2;
   }
 
-  // Animation douce du bouchon
-  const targetStopper = lab.isClosed ? 1 : 0;
-  lab.stopperPos += (targetStopper - lab.stopperPos) * 0.22;
+  // --- CINÉTIQUE CHIMIQUE RÉALISTE (1 - e^(-kt)) ---
+  if (lab.poured && lab.liquidH > 35) {
+    lab.tChem += 0.0022;
+    lab.progress = 1 - Math.exp(-lab.tChem);
+    const rateInst = Math.exp(-lab.tChem); // vitesse instantanée : forte au début, décroît
 
-  if (lab.acidPoured && lab.pouringTimer <= 20) {
-    // Avancement progressif (laisse le temps de faire tout le protocole tranquillement)
-    const rate = lab.progress < 0.96 ? 0.00075 : 0.00018;
-    lab.progress = Math.min(1, lab.progress + rate);
+    // Condensation exothermique légère
+    lab.mistLevel = Math.min(0.45, Math.max(lab.mistLevel, lab.progress * 0.38));
 
-    const activeFizz = lab.progress < 0.995;
-
-    // Génération de bulles de H2 à la surface du fer
-    if (activeFizz && Math.random() < 0.55 * (1 - lab.progress * 0.55)) {
+    // Bulles nées sur les grains de fer
+    if (rateInst > 0.04 && Math.random() < 0.75 * rateInst) {
       lab.bubbles.push({
-        x: 130 + (Math.random() - 0.5) * 36,
-        y: 294,
-        r: 1.6 + Math.random() * 2.5,
-        vy: 1.2 + Math.random() * 1.4
+        x: 240 + (Math.random() - 0.5) * 38,
+        y: 320,
+        r: 1.4 + Math.random() * 2.4,
+        vy: 1.3 + Math.random() * 1.5
       });
     }
 
-    // Son discret d'effervescence (étouffé lorsque le tube est bouché)
-    if (activeTab === 0 && activeFizz && ts - lab.lastBubbleAudio > (85 + lab.progress * 150)) {
-      const vol = lab.isClosed ? 0.015 : 0.042;
-      soundFizzBubble(vol * (1 - lab.progress * 0.45));
-      lab.lastBubbleAudio = ts;
+    // Son d'effervescence proportionnel à la vitesse instantanée
+    if (activeTab === 0 && rateInst > 0.06 && ts - lab.lastFizzAudio > (65 + (1 - rateInst) * 190)) {
+      const vol = (lab.isClosed ? 0.012 : 0.042) * Math.max(0.25, rateInst);
+      playFizz(vol);
+      lab.lastFizzAudio = ts;
     }
 
     // Accumulation ou échappement du gaz H2
     if (lab.isClosed) {
-      if (activeFizz) {
-        lab.trappedGas = Math.min(1, lab.trappedGas + 0.0055);
+      if (rateInst > 0.04) {
+        lab.trappedGas = Math.min(1, lab.trappedGas + 0.0068 * Math.max(0.28, rateInst));
       }
-      // Particules de gaz qui tourbillonnent à l'intérieur du tube fermé
-      if (Math.random() < 0.25 && lab.gasPlumes.length < 36) {
-        lab.gasPlumes.push({
-          x: 130 + (Math.random() - 0.5) * 34,
-          y: 185,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: -0.7 - Math.random() * 0.7,
+      if (Math.random() < 0.32 && lab.plumes.length < 44) {
+        lab.plumes.push({
+          x: 240 + (Math.random() - 0.5) * 34,
+          y: 208,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -0.75 - Math.random() * 0.7,
           r: 4 + Math.random() * 5,
-          life: 1,
-          trapped: true
+          life: 1
         });
       }
     } else {
-      // Tube ouvert : le gaz piégé se disperse progressivement (fenêtre ~10 s pour la flamme)
       if (lab.trappedGas > 0) {
-        lab.trappedGas = Math.max(0, lab.trappedGas - 0.0018);
+        lab.trappedGas = Math.max(0, lab.trappedGas - 0.0017);
       }
-      // Volutes de gaz H2 qui sortent visiblement par l'ouverture du tube
-      if ((activeFizz || lab.trappedGas > 0.05) && Math.random() < 0.34 && lab.gasPlumes.length < 40) {
-        lab.gasPlumes.push({
-          x: 130 + (Math.random() - 0.5) * 24,
-          y: 182,
+      if ((rateInst > 0.06 || lab.trappedGas > 0.05) && Math.random() < 0.42 && lab.plumes.length < 48) {
+        lab.plumes.push({
+          x: 240 + (Math.random() - 0.5) * 24,
+          y: 206,
           vx: (Math.random() - 0.5) * 0.45,
-          vy: -1.1 - Math.random() * 0.8,
-          r: 5 + Math.random() * 5,
-          life: 1,
-          trapped: false
+          vy: -1.15 - Math.random() * 0.85,
+          r: 4.5 + Math.random() * 5.5,
+          life: 1
         });
       }
     }
 
-    // Débloquer les tests sur la solution S dès que Fe2+ est formé
-    if (lab.progress > 0.22) {
-      document.getElementById('btnTestAg').disabled = false;
-      document.getElementById('btnTestNaOH').disabled = false;
+    if (lab.progress > 0.16) {
+      document.getElementById('btnAg').disabled = false;
+      document.getElementById('btnNaOH').disabled = false;
     }
 
-    // Mesures pH, Température, Gaz piégé
-    const ph = 2.35 + lab.progress * 2.85;
-    const temp = 20.0 + lab.progress * 11.2;
+    const ph = 2.35 + lab.progress * 2.90;
+    const temp = 20.0 + lab.progress * 11.4;
     document.getElementById('valPH').textContent = fmt(ph, 2);
     document.getElementById('valTemp').textContent = fmt(temp, 1) + ' °C';
-    document.getElementById('valGasTrap').textContent = Math.round(lab.trappedGas * 100) + ' %';
+    document.getElementById('valGasPct').textContent = Math.round(lab.trappedGas * 100) + ' %';
   }
+
+  // Transition fluide du bouchon
+  lab.stopperT += ((lab.isClosed ? 1 : 0) - lab.stopperT) * 0.18;
 
   // Mise à jour bulles
   for (let i = lab.bubbles.length - 1; i >= 0; i--) {
     const b = lab.bubbles[i];
     b.y -= b.vy;
     b.x += Math.sin(b.y * 0.14 + i) * 0.35;
-    if (b.y < 312 - lab.liquidHeight + 3) {
+    if (b.y < 336 - lab.liquidH + 3) {
       lab.bubbles.splice(i, 1);
     }
   }
 
   // Mise à jour volutes de gaz H2
-  for (let i = lab.gasPlumes.length - 1; i >= 0; i--) {
-    const p = lab.gasPlumes[i];
-    p.x += p.vx + Math.sin(ts * 0.004 + i) * 0.15;
+  for (let i = lab.plumes.length - 1; i >= 0; i--) {
+    const p = lab.plumes[i];
+    p.x += p.vx + Math.sin(ts * 0.004 + i) * 0.16;
     p.y += p.vy;
-    if (lab.isClosed && p.y < 114) {
-      // Le gaz rebondit sous le bouchon
-      p.y = 114;
+    if (lab.isClosed && p.y < 130) {
+      p.y = 130;
       p.vy = Math.abs(p.vy) * 0.35;
-      p.vx = (Math.random() - 0.5) * 0.9;
+      p.vx = (Math.random() - 0.5) * 0.95;
     }
-    if (p.x < 107) { p.x = 107; p.vx = Math.abs(p.vx); }
-    if (p.x > 153) { p.x = 153; p.vx = -Math.abs(p.vx); }
-    p.life -= lab.isClosed ? 0.014 : 0.011;
-    if (!lab.isClosed && p.y < 86) {
-      // Au-dessus du tube ouvert, le gaz léger se disperse en s'élargissant
-      p.r += 0.16;
-      p.vx += (Math.random() - 0.5) * 0.08;
+    if (p.x < 216) { p.x = 216; p.vx = Math.abs(p.vx); }
+    if (p.x > 264) { p.x = 264; p.vx = -Math.abs(p.vx); }
+    if (!lab.isClosed && p.y < 104) {
+      p.r += 0.18;
+      p.vx += (Math.random() - 0.5) * 0.1;
     }
-    if (p.life <= 0 || p.y < 12) lab.gasPlumes.splice(i, 1);
+    p.life -= lab.isClosed ? 0.013 : 0.011;
+    if (p.life <= 0 || p.y < 10) lab.plumes.splice(i, 1);
   }
 
   if (lab.flameAnim > 0) lab.flameAnim--;
   if (lab.popFlash > 0) lab.popFlash--;
-  if (lab.agDropY > 0 && lab.agDropY < 205) lab.agDropY += 5.5; else lab.agDropY = 0;
-  if (lab.naohDropY > 0 && lab.naohDropY < 205) lab.naohDropY += 5.5; else lab.naohDropY = 0;
-  if (lab.agPrecip > 0 && lab.agPrecip < 1) lab.agPrecip += 0.025;
-  if (lab.naohPrecip > 0 && lab.naohPrecip < 1) lab.naohPrecip += 0.025;
 
-  // --- DESSIN TUBE RÉACTIONNEL (GAUCHE : cx = 130) ---
-  const greenIntensity = lab.acidPoured ? (0.04 + lab.progress * 0.42) : 0;
-  const solRGBA = `rgba(38, 152, 86, ${greenIntensity})`;
-  drawRealisticTube(ctx, 130, 312, 58, 224, solRGBA, lab.liquidHeight, lab.trappedGas);
+  // --- TUBE RÉACTIONNEL (cx = 240, bottomY = 336) ---
+  const greenA = lab.poured ? (0.04 + lab.progress * 0.44) : 0;
+  drawGlassTube(ctx, 240, 336, 58, 232, `rgba(34, 150, 82, ${greenA})`, lab.liquidH, lab.trappedGas, lab.mistLevel);
 
-  // Jet d'acide lors du versement
-  if (lab.pouringTimer > 0) {
-    ctx.strokeStyle = 'rgba(185, 225, 250, 0.85)';
-    ctx.lineWidth = 4;
+  // Jet d'acide depuis le goulot du flacon
+  if (pouringStream) {
+    ctx.strokeStyle = 'rgba(182, 224, 250, 0.85)';
+    ctx.lineWidth = 4.2;
     ctx.beginPath();
-    ctx.moveTo(130, 26);
-    ctx.lineTo(130, 312 - lab.liquidHeight);
+    ctx.moveTo(222, 92);
+    ctx.quadraticCurveTo(238, 108, 240, 336 - lab.liquidH);
     ctx.stroke();
-
-    // Petit bec verseur de flacon en haut
-    ctx.save();
-    ctx.translate(152, 22);
-    ctx.rotate(-0.65);
-    ctx.fillStyle = 'rgba(220, 238, 252, 0.8)';
-    ctx.strokeStyle = '#3A5878';
-    ctx.lineWidth = 1.6;
-    drawRoundedRect(ctx, -12, -24, 38, 30, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
   }
 
-  // Poudre de fer au fond du tube (se consomme partiellement)
-  const visibleGrains = Math.max(10, Math.round(ironGrains.length * (1 - lab.progress * 0.72)));
-  for (let i = 0; i < visibleGrains; i++) {
-    const g = ironGrains[i];
-    ctx.fillStyle = `rgb(${g.shade}, ${g.shade + 4}, ${g.shade + 9})`;
+  // Grains de poudre de fer au fond
+  const nVisFe = Math.max(12, Math.round(feGrains.length * (1 - lab.progress * 0.72)));
+  for (let i = 0; i < nVisFe; i++) {
+    const g = feGrains[i];
+    ctx.fillStyle = `rgb(${g.tone}, ${g.tone + 4}, ${g.tone + 10})`;
     ctx.beginPath();
-    ctx.arc(130 + g.dx, 304 - g.dy * (1 - lab.progress * 0.5), g.r, 0, Math.PI * 2);
+    ctx.arc(240 + g.dx, 329 - g.dy * (1 - lab.progress * 0.48), g.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Bulles dans la solution
+  // Bulles + fine mousse à la surface
   lab.bubbles.forEach(b => {
     ctx.beginPath();
     ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(55, 100, 145, 0.65)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(50, 96, 140, 0.65)';
+    ctx.lineWidth = 0.9;
     ctx.stroke();
   });
 
-  // Volutes de gaz H2 (visibles dans le tube et au-dessus de l'ouverture)
-  lab.gasPlumes.forEach(p => {
+  // Volutes de gaz H2
+  lab.plumes.forEach(p => {
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(170, 208, 238, ${0.32 * p.life})`;
+    ctx.fillStyle = `rgba(164, 206, 238, ${0.34 * p.life})`;
     ctx.fill();
   });
 
-  // Étiquette discrète indiquant le dégagement de gaz quand actif
-  if (lab.acidPoured && lab.pouringTimer === 0 && lab.popFlash === 0) {
+  // Indication visuelle sur le gaz
+  if (lab.poured && !pouringStream && lab.popFlash === 0) {
     ctx.font = '600 11px -apple-system, Segoe UI, sans-serif';
     ctx.textAlign = 'center';
     if (lab.isClosed) {
-      ctx.fillStyle = '#1E3A5F';
-      ctx.fillText(`H₂ piégé (${Math.round(lab.trappedGas * 100)} %)`, 130, 152);
-    } else if (lab.progress < 0.99 || lab.trappedGas > 0.05) {
-      ctx.fillStyle = '#4B6B8A';
-      ctx.fillText('Dégagement de H₂(g)', 130, 62);
+      ctx.fillStyle = '#1B365D';
+      ctx.fillText(`H₂ accumulé : ${Math.round(lab.trappedGas * 100)} %`, 240, 172);
+    } else if (lab.progress < 0.96 || lab.trappedGas > 0.05) {
+      ctx.fillStyle = '#486888';
+      ctx.fillText('Dégagement de gaz H₂(g)', 240, 74);
     }
   }
 
-  // Bouchon en caoutchouc gris foncé (descend quand fermé, se retire au-dessus quand ouvert)
-  if (lab.stopperPos > 0.02) {
-    const sy = 22 + lab.stopperPos * 56; // 78 = enfoncé dans l'ouverture à y = 88
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(100, sy);
-    ctx.lineTo(160, sy);
-    ctx.lineTo(155, sy + 26);
-    ctx.lineTo(105, sy + 26);
-    ctx.closePath();
-    const stopGrad = ctx.createLinearGradient(100, sy, 160, sy);
-    stopGrad.addColorStop(0, '#363E47');
-    stopGrad.addColorStop(0.35, '#59636E');
-    stopGrad.addColorStop(1, '#262C33');
-    ctx.fillStyle = stopGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#1C2026';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-    ctx.restore();
+  // Flacon HCl (dessiné au-dessus de la paillasse)
+  drawAcidBottle(ctx, bottleX, bottleY, bottleAng);
+
+  // Bouchon en caoutchouc : posé sur la paillasse à x = 128 quand ouvert, emboîté sur le tube à x = 240 quand fermé
+  const sx = 128 + lab.stopperT * (240 - 128);
+  const sy = 320 - lab.stopperT * (320 - 93) - Math.sin(lab.stopperT * Math.PI) * 75;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(sx - 28, sy);
+  ctx.lineTo(sx + 28, sy);
+  ctx.lineTo(sx + 23, sy + 26);
+  ctx.lineTo(sx - 23, sy + 26);
+  ctx.closePath();
+  const sg = ctx.createLinearGradient(sx - 28, sy, sx + 28, sy);
+  sg.addColorStop(0, '#303841');
+  sg.addColorStop(0.35, '#58626E');
+  sg.addColorStop(1, '#232930');
+  ctx.fillStyle = sg;
+  ctx.fill();
+  ctx.strokeStyle = '#181C21';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+  ctx.restore();
+
+  if (lab.stopperT < 0.1) {
+    ctx.fillStyle = '#526377';
+    ctx.font = '600 10.5px -apple-system, Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Bouchon', 128, 360);
   }
 
-  // Thermomètre fin sur le côté gauche du tube principal
-  const tx = 72;
+  // Thermomètre en verre à gauche du tube réactionnel
+  const tx = 188;
   ctx.fillStyle = '#FFFFFF';
   ctx.strokeStyle = '#64748B';
   ctx.lineWidth = 1.2;
-  drawRoundedRect(ctx, tx - 4, 155, 8, 125, 4);
+  roundedRect(ctx, tx - 4, 152, 8, 128, 4);
   ctx.fill(); ctx.stroke();
-  const mercH = 26 + lab.progress * 52;
+  const mh = 26 + lab.progress * 56;
   ctx.fillStyle = '#C92A2A';
-  ctx.fillRect(tx - 1.8, 274 - mercH, 3.6, mercH);
+  ctx.fillRect(tx - 1.8, 274 - mh, 3.6, mh);
   ctx.beginPath(); ctx.arc(tx, 279, 5.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = '#2A394A';
   ctx.font = '600 10px -apple-system, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(fmt(20 + lab.progress * 11.2, 1) + '°C', tx, 148);
+  ctx.fillText(fmt(20 + lab.progress * 11.4, 1) + '°C', tx, 145);
 
-  // Animation de la bûchette enflammée (approche naturelle de la main/bûchette)
+  // Bûchette enflammée réaliste
   if (lab.flameAnim > 0) {
-    const ease = lab.flameAnim > 65 ? (85 - lab.flameAnim) / 20 : (lab.flameAnim < 20 ? lab.flameAnim / 20 : 1);
-    const tipX = 240 - ease * 104; // Arrive à x = 136 (ouverture du tube)
-    const tipY = 58 + ease * 26;   // Arrive à y = 84
+    const ease = lab.flameAnim > 68 ? (90 - lab.flameAnim) / 22 : (lab.flameAnim < 22 ? lab.flameAnim / 22 : 1);
+    const tipX = 355 - ease * 108;
+    const tipY = 66 + ease * 32;
 
-    // Bûchette en bois
     ctx.strokeStyle = '#8C5828';
-    ctx.lineWidth = 4.5;
+    ctx.lineWidth = 4.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(tipX + 95, tipY - 34);
+    ctx.moveTo(tipX + 96, tipY - 34);
     ctx.lineTo(tipX, tipY);
     ctx.stroke();
 
-    // Extrémité carbonisée
-    ctx.strokeStyle = '#2B1F17';
+    ctx.strokeStyle = '#291E16';
     ctx.lineWidth = 4.8;
     ctx.beginPath();
-    ctx.moveTo(tipX + 8, tipY - 3);
+    ctx.moveTo(tipX + 9, tipY - 3);
     ctx.lineTo(tipX, tipY);
     ctx.stroke();
 
-    // Flamme vacillante naturelle
-    const flick = Math.sin(ts * 0.03) * 1.8;
-    ctx.fillStyle = 'rgba(235, 115, 15, 0.9)';
+    // Flamme à deux zones (bleue à la base, jaune-orangée en pointe)
+    const flick = Math.sin(ts * 0.032) * 1.8;
+    ctx.fillStyle = 'rgba(235, 118, 18, 0.92)';
     ctx.beginPath();
-    ctx.ellipse(tipX - 5, tipY - 3, 12 + flick, 6.5, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(tipX - 6, tipY - 3, 13 + flick, 6.8, -0.35, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#FFF275';
+    ctx.fillStyle = '#FFF380';
     ctx.beginPath();
-    ctx.ellipse(tipX - 3, tipY - 2, 6, 3.2, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(tipX - 4, tipY - 2, 7, 3.5, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(66, 153, 225, 0.75)';
+    ctx.beginPath();
+    ctx.arc(tipX - 1, tipY - 1, 2.8, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Onde de combustion "POP !" à l'entrée du tube
+  // Onde de combustion "POP !" descendant dans le col du tube
   if (lab.popFlash > 0) {
-    const f = lab.popFlash / 38;
-    const radGrad = ctx.createRadialGradient(130, 96, 3, 130, 108, 48 * (1.2 - f * 0.4));
-    radGrad.addColorStop(0, `rgba(255, 248, 190, ${f})`);
-    radGrad.addColorStop(0.45, `rgba(245, 130, 32, ${f * 0.85})`);
-    radGrad.addColorStop(0.75, `rgba(72, 149, 239, ${f * 0.45})`);
-    radGrad.addColorStop(1, 'rgba(255, 140, 0, 0)');
-    ctx.fillStyle = radGrad;
+    const f = lab.popFlash / 44;
+    const rg = ctx.createRadialGradient(240, 114, 3, 240, 126, 54 * (1.25 - f * 0.35));
+    rg.addColorStop(0, `rgba(255, 250, 200, ${f})`);
+    rg.addColorStop(0.4, `rgba(246, 135, 30, ${f * 0.85})`);
+    rg.addColorStop(0.72, `rgba(56, 145, 240, ${f * 0.55})`);
+    rg.addColorStop(1, 'rgba(56, 145, 240, 0)');
+    ctx.fillStyle = rg;
     ctx.beginPath();
-    ctx.arc(130, 104, 52, 0, Math.PI * 2);
+    ctx.arc(240, 122, 58, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#B42318';
-    ctx.font = 'bold 20px Georgia, serif';
+    ctx.font = 'bold 21px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('« POP ! »', 130, 44);
+    ctx.fillText('« POP ! »', 240, 52);
   }
 
-  // --- TUBE 1 : PRÉLÈVEMENT + NITRATE D'ARGENT (cx = 340) ---
-  const sampleReady = lab.progress > 0.22;
-  const sampleRGBA = sampleReady ? `rgba(38, 152, 86, ${0.14 + lab.progress * 0.20})` : 'rgba(0,0,0,0)';
-  drawRealisticTube(ctx, 340, 312, 50, 206, sampleRGBA, sampleReady ? 108 : 0, 0);
-  drawPrecipitateCloud(ctx, 340, 312, lab.agPrecip, '#FFFFFF', '#94A3B8');
-  drawPipette(ctx, 340, 20, "Nitrate d'argent");
-  if (lab.agDropY > 0) {
-    ctx.fillStyle = 'rgba(130, 185, 235, 0.9)';
-    ctx.beginPath(); ctx.arc(340, lab.agDropY, 3.8, 0, Math.PI * 2); ctx.fill();
-  }
+  // --- TUBE 1 : NITRATE D'ARGENT (cx = 416) ---
+  const readyS = lab.progress > 0.16;
+  const sRGBA = readyS ? `rgba(34, 150, 82, ${0.14 + lab.progress * 0.22})` : 'rgba(0,0,0,0)';
+  drawGlassTube(ctx, 416, 336, 52, 212, sRGBA, readyS ? 114 : 0, 0, 0);
+  drawPipetteRealistic(ctx, 416, 24, "Nitrate d'argent");
 
-  // --- TUBE 2 : PRÉLÈVEMENT + SOUDE (cx = 490) ---
-  drawRealisticTube(ctx, 490, 312, 50, 206, sampleRGBA, sampleReady ? 108 : 0, 0);
-  drawPrecipitateCloud(ctx, 490, 312, lab.naohPrecip, '#2B8A4E', '#14532D');
-  drawPipette(ctx, 490, 20, 'Soude (NaOH)');
-  if (lab.naohDropY > 0) {
-    ctx.fillStyle = 'rgba(130, 185, 235, 0.9)';
-    ctx.beginPath(); ctx.arc(490, lab.naohDropY, 3.8, 0, Math.PI * 2); ctx.fill();
+  for (let i = lab.agDrops.length - 1; i >= 0; i--) {
+    lab.agDrops[i].y += 5.8;
+    if (lab.agDrops[i].y > 224) { lab.agDrops.splice(i, 1); continue; }
+    ctx.fillStyle = 'rgba(130, 188, 238, 0.92)';
+    ctx.beginPath(); ctx.arc(416, lab.agDrops[i].y, 3.6, 0, Math.PI * 2); ctx.fill();
   }
+  lab.agParticles.forEach(p => {
+    p.alpha = Math.min(0.92, p.alpha + 0.03);
+    if (p.y < 324 - p.r) p.y += p.vy;
+    ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+    ctx.strokeStyle = `rgba(175, 190, 206, ${p.alpha * 0.7})`;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
 
-  // Barre frontale du portoir en bois (passe devant les tubes pour la profondeur 3D)
-  const frontWood = ctx.createLinearGradient(52, 240, 52, 254);
-  frontWood.addColorStop(0, '#C6925E');
-  frontWood.addColorStop(1, '#9A693A');
-  ctx.fillStyle = frontWood;
-  drawRoundedRect(ctx, 52, 240, 516, 13, 3);
+  // --- TUBE 2 : SOUDE (cx = 562) ---
+  drawGlassTube(ctx, 562, 336, 52, 212, sRGBA, readyS ? 114 : 0, 0, 0);
+  drawPipetteRealistic(ctx, 562, 24, 'Soude (NaOH)');
+
+  for (let i = lab.naohDrops.length - 1; i >= 0; i--) {
+    lab.naohDrops[i].y += 5.8;
+    if (lab.naohDrops[i].y > 224) { lab.naohDrops.splice(i, 1); continue; }
+    ctx.fillStyle = 'rgba(130, 188, 238, 0.92)';
+    ctx.beginPath(); ctx.arc(562, lab.naohDrops[i].y, 3.6, 0, Math.PI * 2); ctx.fill();
+  }
+  lab.naohParticles.forEach(p => {
+    p.alpha = Math.min(0.9, p.alpha + 0.03);
+    if (p.y < 324 - p.r) p.y += p.vy;
+    ctx.fillStyle = `rgba(32, 128, 72, ${p.alpha})`;
+    ctx.strokeStyle = `rgba(18, 78, 44, ${p.alpha * 0.7})`;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+
+  // Barre frontale du portoir en bois (profondeur 3D)
+  const woodFront = ctx.createLinearGradient(0, rackY + 10, 0, rackY + 23);
+  woodFront.addColorStop(0, '#C7935E');
+  woodFront.addColorStop(1, '#986637');
+  ctx.fillStyle = woodFront;
+  roundedRect(ctx, rackX, rackY + 10, rackW, 13, 3);
   ctx.fill();
-  ctx.strokeStyle = '#6E4521';
+  ctx.strokeStyle = '#653E1C';
   ctx.lineWidth = 1.1;
   ctx.stroke();
 
-  // Légendes sous le portoir
+  // Étiquettes propres sur la paillasse
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#1A2433';
-  ctx.font = '700 12.5px -apple-system, Segoe UI, sans-serif';
-  ctx.fillText('Tube réactionnel', 130, 354);
-  ctx.fillText('Tube 1 (Solution S)', 340, 354);
-  ctx.fillText('Tube 2 (Solution S)', 490, 354);
+  ctx.fillStyle = '#172331';
+  ctx.font = '700 12px -apple-system, Segoe UI, sans-serif';
+  ctx.fillText('Flacon HCl', 64, 374);
+  ctx.fillText('Tube réactionnel', 240, 374);
+  ctx.fillText('Tube 1 (Solution S)', 416, 374);
+  ctx.fillText('Tube 2 (Solution S)', 562, 374);
 
-  ctx.font = '500 11.5px -apple-system, Segoe UI, sans-serif';
-  ctx.fillStyle = '#526275';
-  ctx.fillText('Fe(s) + HCl(aq)', 130, 371);
-  ctx.fillStyle = lab.agPrecip > 0.5 ? '#1E3A5F' : '#64748B';
-  ctx.fillText(lab.agPrecip > 0.5 ? 'Précipité blanc : ions Cl⁻' : 'Test des ions chlorure', 340, 371);
-  ctx.fillStyle = lab.naohPrecip > 0.5 ? '#1F7A4C' : '#64748B';
-  ctx.fillText(lab.naohPrecip > 0.5 ? 'Précipité vert : ions Fe²⁺' : 'Test des ions fer II', 490, 371);
+  ctx.font = '500 11px -apple-system, Segoe UI, sans-serif';
+  ctx.fillStyle = '#526377';
+  ctx.fillText('Fe(s) + HCl(aq)', 240, 391);
+  ctx.fillStyle = lab.agParticles.length > 0 ? '#1B365D' : '#64748B';
+  ctx.fillText(lab.agParticles.length > 0 ? 'Précipité blanc (Cl⁻)' : 'Test des ions Cl⁻', 416, 391);
+  ctx.fillStyle = lab.naohParticles.length > 0 ? '#1B7A46' : '#64748B';
+  ctx.fillText(lab.naohParticles.length > 0 ? 'Précipité vert (Fe²⁺)' : 'Test des ions Fe²⁺', 562, 391);
 }
 
 /* =========================================================================
-   AXE II : REPRÉSENTATION MICROSCOPIQUE & TABLEAU D'AVANCEMENT
+   6. AXE II : MICROSCOPIQUE + GRAPHIQUE n = f(x) + TABLEAU D'AVANCEMENT
    ========================================================================= */
-const microCanvas = document.getElementById('microCanvas');
-const microCtx = microCanvas.getContext('2d');
+const microView = setupHiDPI(document.getElementById('microCanvas'), 660, 355);
 
 const REACTIONS = {
   cu_ag: {
-    A: { name: 'Cu', html: 'Cu<sub>(s)</sub>', coeff: 1, base: '#C86D32', hi: '#F2A972', text: 'Cu', dark: false },
-    B: { name: 'Ag⁺', html: '2 Ag<sup>+</sup><sub>(aq)</sub>', coeff: 2, base: '#5E6C7D', hi: '#A8B6C7', text: 'Ag⁺', dark: false },
-    C: { name: 'Cu²⁺', html: 'Cu<sup>2+</sup><sub>(aq)</sub>', coeff: 1, base: '#0E76B8', hi: '#67C0F5', text: 'Cu²⁺', dark: false },
-    D: { name: 'Ag', html: '2 Ag<sub>(s)</sub>', coeff: 2, base: '#B8C2CC', hi: '#F1F5F9', text: 'Ag', dark: true },
-    solRGB: [14, 118, 184],
+    A: { name: 'Cu', html: 'Cu<sub>(s)</sub>', coeff: 1, base: '#C86D32', hi: '#F4AE7A', text: 'Cu', dark: false },
+    B: { name: 'Ag⁺', html: '2 Ag<sup>+</sup><sub>(aq)</sub>', coeff: 2, base: '#5A6878', hi: '#A8B6C7', text: 'Ag⁺', dark: false },
+    C: { name: 'Cu²⁺', html: 'Cu<sup>2+</sup><sub>(aq)</sub>', coeff: 1, base: '#0B74B8', hi: '#68C1F5', text: 'Cu²⁺', dark: false },
+    D: { name: 'Ag', html: '2 Ag<sub>(s)</sub>', coeff: 2, base: '#B5C0CB', hi: '#F8FAFC', text: 'Ag', dark: true },
+    solRGB: [11, 116, 184],
     defA: 2.0, defB: 2.0,
     isGasD: false
   },
   fe_h: {
     A: { name: 'Fe', html: 'Fe<sub>(s)</sub>', coeff: 1, base: '#4B5563', hi: '#9CA3AF', text: 'Fe', dark: false },
     B: { name: 'H⁺', html: '2 H<sup>+</sup><sub>(aq)</sub>', coeff: 2, base: '#C53030', hi: '#FC8181', text: 'H⁺', dark: false },
-    C: { name: 'Fe²⁺', html: 'Fe<sup>2+</sup><sub>(aq)</sub>', coeff: 1, base: '#1F7A4C', hi: '#68D391', text: 'Fe²⁺', dark: false },
-    D: { name: 'H₂', html: 'H<sub>2(g)</sub>', coeff: 1, base: '#3182CE', hi: '#90CDF4', text: 'H₂', dark: false },
-    solRGB: [31, 122, 76],
+    C: { name: 'Fe²⁺', html: 'Fe<sup>2+</sup><sub>(aq)</sub>', coeff: 1, base: '#1B7A46', hi: '#68D391', text: 'Fe²⁺', dark: false },
+    D: { name: 'H₂', html: 'H<sub>2(g)</sub>', coeff: 1, base: '#2B7CD3', hi: '#90CDF4', text: 'H₂', dark: false },
+    solRGB: [27, 122, 70],
     defA: 2.0, defB: 3.0,
     isGasD: true
   },
@@ -1629,7 +1716,7 @@ const REACTIONS = {
     A: { name: 'Zn', html: 'Zn<sub>(s)</sub>', coeff: 1, base: '#6B7280', hi: '#D1D5DB', text: 'Zn', dark: false },
     B: { name: 'H⁺', html: '2 H<sup>+</sup><sub>(aq)</sub>', coeff: 2, base: '#C53030', hi: '#FC8181', text: 'H⁺', dark: false },
     C: { name: 'Zn²⁺', html: 'Zn<sup>2+</sup><sub>(aq)</sub>', coeff: 1, base: '#7B8CA3', hi: '#CBD5E1', text: 'Zn²⁺', dark: false },
-    D: { name: 'H₂', html: 'H<sub>2(g)</sub>', coeff: 1, base: '#3182CE', hi: '#90CDF4', text: 'H₂', dark: false },
+    D: { name: 'H₂', html: 'H<sub>2(g)</sub>', coeff: 1, base: '#2B7CD3', hi: '#90CDF4', text: 'H₂', dark: false },
     solRGB: [195, 220, 240],
     defA: 1.5, defB: 4.0,
     isGasD: true
@@ -1639,7 +1726,7 @@ const REACTIONS = {
 let rxnKey = 'cu_ag';
 let niA = 2.0, niB = 2.0, xVal = 0, xMax = 1.0;
 let microPlaying = false;
-let prevHalfStep = 0;
+let lastTickStep = 0;
 
 function changeReaction() {
   rxnKey = document.getElementById('rxnSelect').value;
@@ -1657,9 +1744,7 @@ function updateMicroParams() {
   niA = parseFloat(document.getElementById('sliderNiA').value);
   niB = parseFloat(document.getElementById('sliderNiB').value);
 
-  const x1 = niA / r.A.coeff;
-  const x2 = niB / r.B.coeff;
-  xMax = Math.min(x1, x2);
+  xMax = Math.min(niA / r.A.coeff, niB / r.B.coeff);
   if (xVal > xMax) xVal = xMax;
 
   document.getElementById('lblNiA').innerHTML = `Quantité initiale n<sub>i</sub>(${r.A.name}) [coeff. ${r.A.coeff}] :`;
@@ -1672,10 +1757,10 @@ function updateMicroParams() {
   sl.value = xVal.toFixed(2);
 
   document.getElementById('microLegend').innerHTML = `
-    <span class="legend-entry"><span class="swatch" style="background:${r.A.base}"></span>${r.A.name} (réactif)</span>
-    <span class="legend-entry"><span class="swatch" style="background:${r.B.base}"></span>${r.B.name} (réactif)</span>
-    <span class="legend-entry"><span class="swatch" style="background:${r.C.base}"></span>${r.C.name} (produit)</span>
-    <span class="legend-entry"><span class="swatch" style="background:${r.D.base}"></span>${r.D.name} (produit)</span>
+    <span class="legend-item"><span class="swatch" style="background:${r.A.base}"></span>${r.A.name} (réactif)</span>
+    <span class="legend-item"><span class="swatch" style="background:${r.B.base}"></span>${r.B.name} (réactif)</span>
+    <span class="legend-item"><span class="swatch" style="background:${r.C.base}"></span>${r.C.name} (produit)</span>
+    <span class="legend-item"><span class="swatch" style="background:${r.D.base}"></span>${r.D.name} (produit)</span>
     <span>Échelle : 1 sphère = 0,5 mol</span>
   `;
 
@@ -1685,10 +1770,10 @@ function updateMicroParams() {
 function onSliderXChange() {
   getAudio();
   xVal = parseFloat(document.getElementById('sliderX').value);
-  const step = Math.floor(xVal / 0.5 + 0.001);
-  if (step !== prevHalfStep) {
-    soundSoftTick(460 + step * 45);
-    prevHalfStep = step;
+  const stp = Math.floor(xVal / 0.5 + 0.001);
+  if (stp !== lastTickStep) {
+    playTick(450 + stp * 45);
+    lastTickStep = stp;
   }
   refreshMicroTable();
 }
@@ -1701,7 +1786,7 @@ function stepMicro(delta) {
   if (next !== xVal) {
     xVal = next;
     document.getElementById('sliderX').value = xVal.toFixed(2);
-    soundSoftTick(delta > 0 ? 540 : 410);
+    playTick(delta > 0 ? 540 : 410);
     refreshMicroTable();
   }
 }
@@ -1714,7 +1799,7 @@ function setStoichiometric() {
   document.getElementById('sliderNiA').value = a;
   document.getElementById('sliderNiB').value = b;
   xVal = 0;
-  soundSoftTick(600);
+  playTick(600);
   updateMicroParams();
 }
 
@@ -1750,23 +1835,15 @@ function refreshMicroTable() {
   const nfC = r.C.coeff * xMax;
   const nfD = r.D.coeff * xMax;
 
-  const x1 = niA / r.A.coeff;
-  const x2 = niB / r.B.coeff;
-  const isStoich = Math.abs(x1 - x2) < 0.001;
+  const isStoich = Math.abs(niA / r.A.coeff - niB / r.B.coeff) < 0.001;
   const limA = nfA < 0.001;
   const limB = nfB < 0.001;
 
   document.getElementById('valX').textContent = `${fmt(xVal, 2)} / ${fmt(xMax, 2)} mol`;
-  document.getElementById('microBadge').textContent = `x = ${fmt(xVal, 2)} mol`;
+  document.getElementById('microPill').textContent = `x = ${fmt(xVal, 2)} mol`;
 
-  const pill = document.getElementById('limitPill');
-  if (isStoich) {
-    pill.textContent = 'Mélange stœchiométrique';
-    pill.className = 'status-pill pill-done';
-  } else {
-    pill.textContent = `Réactif limitant : ${limA ? r.A.name : r.B.name}`;
-    pill.className = 'status-pill pill-alert';
-  }
+  if (isStoich) setPill('limitPill', 'Mélange stœchiométrique', 'pill-green');
+  else setPill('limitPill', `Réactif limitant : ${limA ? r.A.name : r.B.name}`, 'pill-red');
 
   const cA = r.A.coeff === 1 ? '' : r.A.coeff;
   const cB = r.B.coeff === 1 ? '' : r.B.coeff;
@@ -1783,7 +1860,7 @@ function refreshMicroTable() {
     </tr>
     <tr>
       <th>État</th>
-      <th>Avancement (mol)</th>
+      <th>Avanc. (mol)</th>
       <th colspan="4">Quantité de matière (mol)</th>
     </tr>
     <tr>
@@ -1794,67 +1871,74 @@ function refreshMicroTable() {
       <td>0,00</td>
       <td>0,00</td>
     </tr>
-    <tr class="active-row">
+    <tr class="cur-row">
       <td>En cours</td>
       <td>x = ${fmt(xVal, 2)}</td>
-      <td class="${nA < 0.001 ? 'zero-cell' : ''}">${fmt(nA, 2)}<span class="formula-hint">${fmt(niA, 1)} &minus; ${cA}x</span></td>
-      <td class="${nB < 0.001 ? 'zero-cell' : ''}">${fmt(nB, 2)}<span class="formula-hint">${fmt(niB, 1)} &minus; ${cB}x</span></td>
-      <td>${fmt(nC, 2)}<span class="formula-hint">${cC}x</span></td>
-      <td>${fmt(nD, 2)}<span class="formula-hint">${cD}x</span></td>
+      <td class="${nA < 0.001 ? 'zero' : ''}">${fmt(nA, 2)}<span class="hint">${fmt(niA, 1)} &minus; ${cA}x</span></td>
+      <td class="${nB < 0.001 ? 'zero' : ''}">${fmt(nB, 2)}<span class="hint">${fmt(niB, 1)} &minus; ${cB}x</span></td>
+      <td>${fmt(nC, 2)}<span class="hint">${cC}x</span></td>
+      <td>${fmt(nD, 2)}<span class="hint">${cD}x</span></td>
     </tr>
     <tr>
       <td><b>Final</b></td>
       <td>x<sub>max</sub> = ${fmt(xMax, 2)}</td>
-      <td class="${limA ? 'zero-cell' : ''}">${fmt(nfA, 2)}</td>
-      <td class="${limB ? 'zero-cell' : ''}">${fmt(nfB, 2)}</td>
+      <td class="${limA ? 'zero' : ''}">${fmt(nfA, 2)}</td>
+      <td class="${limB ? 'zero' : ''}">${fmt(nfB, 2)}</td>
       <td>${fmt(nfC, 2)}</td>
       <td>${fmt(nfD, 2)}</td>
     </tr>
   `;
 
-  const box = document.getElementById('microExplain');
   if (xVal < 0.001) {
-    box.className = 'observation-box';
-    box.innerHTML = `<strong>État initial (x = 0 mol) :</strong> Déplacez le curseur d'avancement <i>x</i> ou cliquez sur <b>« + 0,5 mol »</b> pour suivre l'évolution simultanée des réactifs et des produits dans les proportions des coefficients stœchiométriques (${r.A.coeff} ; ${r.B.coeff} ; ${r.C.coeff} ; ${r.D.coeff}).`;
+    setNote(
+      'microNote',
+      `<strong>État initial (x = 0 mol) :</strong> Observez sur le graphique les pentes des droites : elles correspondent directement aux coefficients stœchiométriques (${r.A.coeff} ; ${r.B.coeff} ; ${r.C.coeff} ; ${r.D.coeff}).`,
+      ''
+    );
   } else if (xVal >= xMax - 0.001) {
-    box.className = 'observation-box ok';
-    box.innerHTML = isStoich
-      ? `<strong>État final atteint (x<sub>max</sub> = ${fmt(xMax, 2)} mol) :</strong> Les deux réactifs sont totalement consommés en même temps car le mélange initial respecte la relation stœchiométrique n<sub>i</sub>(${r.A.name}) / ${r.A.coeff} = n<sub>i</sub>(${r.B.name}) / ${r.B.coeff}.`
-      : `<strong>État final atteint (x<sub>max</sub> = ${fmt(xMax, 2)} mol) :</strong> La transformation s'arrête car le réactif limitant (<b>${limA ? r.A.name : r.B.name}</b>) a entièrement disparu (0,00 mol).`;
+    setNote(
+      'microNote',
+      isStoich
+        ? `<strong>État final atteint (x<sub>max</sub> = ${fmt(xMax, 2)} mol) :</strong> Les deux courbes des réactifs s'annulent simultanément : le mélange initial est <b>stœchiométrique</b>.`
+        : `<strong>État final atteint (x<sub>max</sub> = ${fmt(xMax, 2)} mol) :</strong> La transformation s'arrête dès que le réactif limitant (<b>${limA ? r.A.name : r.B.name}</b>) atteint 0,00 mol.`,
+      'ok'
+    );
   } else {
-    box.className = 'observation-box warn';
-    box.innerHTML = `<strong>Pour x = ${fmt(xVal, 2)} mol :</strong> Quantités consommées : <b>${r.A.coeff} &times; ${fmt(xVal, 2)} = ${fmt(r.A.coeff * xVal, 2)} mol</b> de ${r.A.name} et <b>${r.B.coeff} &times; ${fmt(xVal, 2)} = ${fmt(r.B.coeff * xVal, 2)} mol</b> de ${r.B.name}. Quantités formées : <b>${fmt(nC, 2)} mol</b> de ${r.C.name} et <b>${fmt(nD, 2)} mol</b> de ${r.D.name}.`;
+    setNote(
+      'microNote',
+      `<strong>Pour x = ${fmt(xVal, 2)} mol :</strong> Quantités consommées : <b>${fmt(r.A.coeff * xVal, 2)} mol</b> de ${r.A.name} et <b>${fmt(r.B.coeff * xVal, 2)} mol</b> de ${r.B.name}. Quantités formées : <b>${fmt(nC, 2)} mol</b> de ${r.C.name} et <b>${fmt(nD, 2)} mol</b> de ${r.D.name}.`,
+      'warn'
+    );
   }
 }
 
-function draw3DSphere(ctx, x, y, r, baseCol, hiCol, label, darkText) {
-  const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.35, r * 0.12, x, y, r);
-  grad.addColorStop(0, hiCol);
-  grad.addColorStop(0.7, baseCol);
-  grad.addColorStop(1, 'rgba(15, 23, 42, 0.72)');
-
+function drawSphere(ctx, x, y, r, baseCol, hiCol, label, darkText) {
+  const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, hiCol);
+  g.addColorStop(0.7, baseCol);
+  g.addColorStop(1, 'rgba(15, 23, 42, 0.72)');
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = grad;
+  ctx.fillStyle = g;
   ctx.fill();
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 0.9;
   ctx.stroke();
 
   if (label) {
-    ctx.fillStyle = darkText ? '#1A2433' : '#FFFFFF';
-    ctx.font = `700 ${r > 12 ? 10.5 : 9.5}px -apple-system, Segoe UI, sans-serif`;
+    ctx.fillStyle = darkText ? '#172331' : '#FFFFFF';
+    ctx.font = `700 ${r > 12 ? 10 : 9}px -apple-system, Segoe UI, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, x, y + 0.5);
   }
 }
 
-function drawH2Molecule(ctx, x, y) {
-  draw3DSphere(ctx, x - 6, y, 8.5, '#3182CE', '#BEE3F8', '', false);
-  draw3DSphere(ctx, x + 6, y, 8.5, '#3182CE', '#BEE3F8', '', false);
+function drawH2Pair(ctx, x, y) {
+  drawSphere(ctx, x - 6, y, 8.5, '#2B7CD3', '#BEE3F8', '', false);
+  drawSphere(ctx, x + 6, y, 8.5, '#2B7CD3', '#BEE3F8', '', false);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 9px -apple-system, Segoe UI, sans-serif';
+  ctx.font = '700 8.5px -apple-system, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('H₂', x, y + 0.5);
@@ -1864,10 +1948,10 @@ function updateAndDrawMicro(t) {
   if (microPlaying && activeTab === 1) {
     xVal = Math.min(xMax, xVal + 0.0055);
     document.getElementById('sliderX').value = xVal.toFixed(2);
-    const step = Math.floor(xVal / 0.5 + 0.001);
-    if (step !== prevHalfStep) {
-      soundSoftTick(460 + step * 45);
-      prevHalfStep = step;
+    const stp = Math.floor(xVal / 0.5 + 0.001);
+    if (stp !== lastTickStep) {
+      playTick(450 + stp * 45);
+      lastTickStep = stp;
     }
     if (xVal >= xMax) {
       microPlaying = false;
@@ -1876,30 +1960,26 @@ function updateAndDrawMicro(t) {
     refreshMicroTable();
   }
 
-  const ctx = microCtx;
+  const { ctx, w, h } = microView;
   const r = REACTIONS[rxnKey];
-  ctx.clearRect(0, 0, microCanvas.width, microCanvas.height);
+  ctx.clearRect(0, 0, w, h);
 
-  // Fond sobre de paillasse
-  drawLabBackdrop(ctx, microCanvas.width, microCanvas.height, 294);
+  drawBackdrop(ctx, w, h, 322);
 
-  // Bécher en verre (gauche)
-  const bx = 28, by = 52, bw = 360, bh = 242;
-  const alpha = Math.min(0.42, (xVal / Math.max(0.5, xMax)) * 0.34);
+  // --- 1. BÉCHER RÉALISTE (GAUCHE) ---
+  const bx = 22, by = 56, bw = 325, bh = 264;
+  const solAlpha = Math.min(0.42, (xVal / Math.max(0.5, xMax)) * 0.35);
 
-  // Liquide dans le bécher
-  ctx.fillStyle = `rgba(${r.solRGB[0]}, ${r.solRGB[1]}, ${r.solRGB[2]}, ${0.07 + alpha})`;
+  ctx.fillStyle = `rgba(${r.solRGB[0]}, ${r.solRGB[1]}, ${r.solRGB[2]}, ${0.06 + solAlpha})`;
   ctx.fillRect(bx + 2, by + 38, bw - 4, bh - 40);
 
-  // Surface ménisque
   ctx.beginPath();
   ctx.moveTo(bx + 2, by + 38);
   ctx.lineTo(bx + bw - 2, by + 38);
   ctx.strokeStyle = 'rgba(70, 120, 175, 0.5)';
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // Calcul des nombres d'entités (1 sphère = 0,5 mol)
   const nA = Math.max(0, niA - r.A.coeff * xVal);
   const nB = Math.max(0, niB - r.B.coeff * xVal);
   const nC = r.C.coeff * xVal;
@@ -1910,50 +1990,44 @@ function updateAndDrawMicro(t) {
   const cC = Math.round(nC * 2);
   const cD = Math.round(nD * 2);
 
-  // 1. Solide A au fond à gauche
+  // Solide A en réseau ordonné au fond à gauche
   for (let i = 0; i < cA; i++) {
-    const px = bx + 28 + (i % 4) * 31;
-    const py = by + bh - 18 - Math.floor(i / 4) * 26;
-    draw3DSphere(ctx, px, py, 13.5, r.A.base, r.A.hi, r.A.text, r.A.dark);
+    const px = bx + 26 + (i % 4) * 28;
+    const py = by + bh - 18 - Math.floor(i / 4) * 25;
+    drawSphere(ctx, px, py, 13, r.A.base, r.A.hi, r.A.text, r.A.dark);
   }
-
-  // 2. Ions réactifs B en solution (agitation thermique douce)
+  // Ions B en mouvement brownien doux
   for (let i = 0; i < cB; i++) {
-    const px = bx + 44 + (i % 6) * 54 + Math.sin(t * 0.0018 + i * 1.9) * 7;
-    const py = by + 68 + Math.floor(i / 6) * 44 + Math.cos(t * 0.0021 + i * 1.4) * 5;
-    draw3DSphere(ctx, px, py, 12.5, r.B.base, r.B.hi, r.B.text, r.B.dark);
+    const px = bx + 38 + (i % 6) * 49 + Math.sin(t * 0.0018 + i * 1.9) * 6;
+    const py = by + 68 + Math.floor(i / 6) * 44 + Math.cos(t * 0.002 + i * 1.4) * 5;
+    drawSphere(ctx, px, py, 12, r.B.base, r.B.hi, r.B.text, r.B.dark);
   }
-
-  // 3. Ions produits C en solution
+  // Ions produits C en solution
   for (let i = 0; i < cC; i++) {
-    const px = bx + 195 + (i % 4) * 42 + Math.cos(t * 0.0019 + i * 2.2) * 6;
-    const py = by + 166 + Math.floor(i / 4) * 34 + Math.sin(t * 0.0019 + i) * 5;
-    draw3DSphere(ctx, px, py, 13.5, r.C.base, r.C.hi, r.C.text, r.C.dark);
+    const px = bx + 165 + (i % 4) * 38 + Math.cos(t * 0.0018 + i * 2.1) * 5;
+    const py = by + 172 + Math.floor(i / 4) * 34 + Math.sin(t * 0.0019 + i) * 5;
+    drawSphere(ctx, px, py, 13, r.C.base, r.C.hi, r.C.text, r.C.dark);
   }
-
-  // 4. Produit D (molécules H2 qui s'élèvent en gaz OU dépôt métallique Ag)
+  // Produit D (gaz H2 qui monte OU dépôt solide d'argent)
   for (let i = 0; i < cD; i++) {
     if (r.isGasD) {
-      const px = bx + 54 + (i % 7) * 45 + Math.sin(t * 0.003 + i * 1.5) * 6;
-      const py = 26 + Math.floor(i / 7) * 22 + Math.cos(t * 0.003 + i) * 3;
-      drawH2Molecule(ctx, px, py);
+      const px = bx + 48 + (i % 6) * 46 + Math.sin(t * 0.003 + i * 1.5) * 5;
+      const py = 24 + Math.floor(i / 6) * 22 + Math.cos(t * 0.003 + i) * 3;
+      drawH2Pair(ctx, px, py);
     } else {
-      const px = bx + bw - 26 - (i % 4) * 29;
-      const py = by + bh - 18 - Math.floor(i / 4) * 25;
-      draw3DSphere(ctx, px, py, 12.5, r.D.base, r.D.hi, r.D.text, r.D.dark);
+      const px = bx + bw - 24 - (i % 4) * 27;
+      const py = by + bh - 18 - Math.floor(i / 4) * 24;
+      drawSphere(ctx, px, py, 12, r.D.base, r.D.hi, r.D.text, r.D.dark);
     }
   }
 
-  // Parois en verre du bécher + reflets + graduations
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+  // Parois du bécher + reflets + graduations
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
   ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(bx + 9, by + 12);
-  ctx.lineTo(bx + 9, by + bh - 12);
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx + 9, by + 10); ctx.lineTo(bx + 9, by + bh - 12); ctx.stroke();
 
-  ctx.strokeStyle = '#3A5878';
-  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = '#365575';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(bx - 5, by);
   ctx.lineTo(bx, by + 6);
@@ -1965,88 +2039,126 @@ function updateAndDrawMicro(t) {
   ctx.lineTo(bx + bw + 5, by);
   ctx.stroke();
 
-  // Graduations discrètes du bécher
-  ctx.strokeStyle = 'rgba(58, 88, 120, 0.4)';
-  ctx.lineWidth = 1.2;
-  for (let k = 1; k <= 4; k++) {
-    const gy = by + bh - k * 42;
-    ctx.beginPath();
-    ctx.moveTo(bx + bw - 16, gy);
-    ctx.lineTo(bx + bw - 2, gy);
-    ctx.stroke();
-  }
-
-  // Diagramme en barres des quantités de matière (droite)
-  const gx = 410, gy = 48, gw = 172, gh = 246;
+  // --- 2. GRAPHIQUE n = f(x) EN TEMPS RÉEL (DROITE) ---
+  const gx = 368, gy = 30, gw = 274, gh = 290;
   ctx.fillStyle = '#FFFFFF';
-  drawRoundedRect(ctx, gx, gy, gw, gh, 6);
+  roundedRect(ctx, gx, gy, gw, gh, 6);
   ctx.fill();
-  ctx.strokeStyle = '#CAD6E2';
+  ctx.strokeStyle = '#C5D2E0';
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  ctx.fillStyle = '#1E3A5F';
+  ctx.fillStyle = '#1B365D';
   ctx.font = '700 12px -apple-system, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText('Quantités n (mol)', gx + gw / 2, gy + 20);
+  ctx.fillText('Évolution des quantités n = f(x)', gx + gw / 2, gy + 20);
 
-  const maxBar = Math.max(niA, niB, r.C.coeff * xMax, r.D.coeff * xMax, 2);
-  const bars = [
-    { val: nA, col: r.A.base, lbl: r.A.name },
-    { val: nB, col: r.B.base, lbl: r.B.name },
-    { val: nC, col: r.C.base, lbl: r.C.name },
-    { val: nD, col: r.D.base, lbl: r.D.name }
-  ];
-  const baseY = gy + gh - 28;
-  const maxH = gh - 74;
+  const px0 = gx + 38, py0 = gy + gh - 34;
+  const pw = gw - 54, ph = gh - 72;
+  const maxN = Math.max(niA, niB, r.C.coeff * xMax, r.D.coeff * xMax, 2);
+  const maxXAxis = Math.max(xMax, 0.5);
 
-  ctx.strokeStyle = '#CBD5E1';
+  const mapX = xv => px0 + (xv / maxXAxis) * pw;
+  const mapY = nv => py0 - (nv / maxN) * ph;
+
+  // Quadrillage discret
+  ctx.strokeStyle = '#EDF2F7';
+  ctx.lineWidth = 1;
+  for (let k = 1; k <= 4; k++) {
+    const yy = py0 - (k / 4) * ph;
+    ctx.beginPath(); ctx.moveTo(px0, yy); ctx.lineTo(px0 + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#64748B';
+    ctx.font = '10px -apple-system, Segoe UI, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(fmt((k / 4) * maxN, 1), px0 - 5, yy + 3);
+  }
+
+  // Axes
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(gx + 10, baseY);
-  ctx.lineTo(gx + gw - 10, baseY);
+  ctx.moveTo(px0, py0 - ph - 6);
+  ctx.lineTo(px0, py0);
+  ctx.lineTo(px0 + pw + 6, py0);
   ctx.stroke();
 
-  bars.forEach((b, idx) => {
-    const bwBar = 26;
-    const bxBar = gx + 16 + idx * 38;
-    const hBar = (b.val / maxBar) * maxH;
-    const byBar = baseY - hBar;
+  ctx.fillStyle = '#334155';
+  ctx.font = '600 10.5px -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Avancement x (mol)', px0 + pw / 2, py0 + 24);
+  ctx.fillText('0', px0, py0 + 13);
+  ctx.fillText(fmt(xMax, 1), px0 + pw, py0 + 13);
 
-    ctx.fillStyle = b.col;
-    drawRoundedRect(ctx, bxBar, byBar, bwBar, Math.max(1, hBar), 3);
+  // Tracés des 4 droites affines (pointillés complets + trait plein jusqu'à xVal)
+  const series = [
+    { y0: niA, y1: Math.max(0, niA - r.A.coeff * xMax), yc: nA, col: r.A.base, lbl: r.A.name },
+    { y0: niB, y1: Math.max(0, niB - r.B.coeff * xMax), yc: nB, col: r.B.base, lbl: r.B.name },
+    { y0: 0,   y1: r.C.coeff * xMax, yc: nC, col: r.C.base, lbl: r.C.name },
+    { y0: 0,   y1: r.D.coeff * xMax, yc: nD, col: r.D.base, lbl: r.D.name }
+  ];
+
+  series.forEach(s => {
+    // Prévision en pointillés
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = s.col;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(mapX(0), mapY(s.y0));
+    ctx.lineTo(mapX(xMax), mapY(s.y1));
+    ctx.stroke();
+    ctx.restore();
+
+    // Évolution parcourue en trait plein
+    ctx.strokeStyle = s.col;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(mapX(0), mapY(s.y0));
+    ctx.lineTo(mapX(xVal), mapY(s.yc));
+    ctx.stroke();
+
+    // Point courant
+    ctx.fillStyle = s.col;
+    ctx.beginPath();
+    ctx.arc(mapX(xVal), mapY(s.yc), 4, 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.fillStyle = '#1A2433';
-    ctx.font = '700 10.5px -apple-system, Segoe UI, sans-serif';
-    ctx.fillText(fmt(b.val, 1), bxBar + bwBar / 2, byBar - 6);
-    ctx.fillStyle = '#475569';
-    ctx.font = '600 10.5px -apple-system, Segoe UI, sans-serif';
-    ctx.fillText(b.lbl, bxBar + bwBar / 2, baseY + 15);
   });
+
+  // Ligne verticale d'avancement courant x
+  const cxLine = mapX(xVal);
+  ctx.save();
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = '#B42318';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(cxLine, py0);
+  ctx.lineTo(cxLine, py0 - ph);
+  ctx.stroke();
+  ctx.restore();
 }
 
 /* =========================================================================
-   AXE III : SUIVI PAR VOLUME DE GAZ (ZINC + ACIDE — DÉPLACEMENT D'EAU)
+   7. AXE III : SUIVI PAR VOLUME DE GAZ (Zn + HCl — DÉPLACEMENT D'EAU)
    ========================================================================= */
-const gasCanvas = document.getElementById('gasCanvas');
-const gasCtx = gasCanvas.getContext('2d');
+const gasView = setupHiDPI(document.getElementById('gasCanvas'), 640, 395);
+const gasGraphView = setupHiDPI(document.getElementById('gasGraphCanvas'), 440, 125);
 
 const M_ZN = 65.4;
 const V_M = 24.0;
 
 let gas = {
-  mZn: 0.20,
-  vHCl: 10,
-  cHCl: 2.0,
-  niZn: 3.058,
-  niH: 20.0,
-  xMax: 3.058,
+  mZn: 0.20, vHCl: 10, cHCl: 2.0,
+  niZn: 3.058, niH: 20.0, xMax: 3.058,
   lim: 'Zinc Zn(s)',
   running: false,
+  tSim: 0,
   xNow: 0,
-  bubbles: [],
+  history: [],      // points {t, v} pour le graphique V(H2) = f(t)
   tubeBubbles: [],
+  cylBubbles: [],
+  pipeBubbles: [],
   lastAudio: 0
 };
 
@@ -2061,9 +2173,7 @@ function updateGasParams() {
 
   gas.niZn = (gas.mZn / M_ZN) * 1000;
   gas.niH = gas.cHCl * gas.vHCl;
-
-  const x1 = gas.niZn;
-  const x2 = gas.niH / 2;
+  const x1 = gas.niZn, x2 = gas.niH / 2;
   gas.xMax = Math.min(x1, x2);
   gas.lim = Math.abs(x1 - x2) < 0.05
     ? 'Mélange stœchiométrique'
@@ -2081,80 +2191,143 @@ function setCourseDefaults() {
 
 function startGasExp() {
   getAudio();
-  if (gas.xNow >= gas.xMax) gas.xNow = 0;
+  if (gas.xNow >= gas.xMax * 0.995) resetGasExp();
   gas.running = true;
-  const b = document.getElementById('gasBadge');
-  b.textContent = 'Dégagement en cours';
-  b.className = 'status-pill pill-active';
+  setPill('gasPill', 'Dégagement en cours', 'pill-amber');
 }
 
 function resetGasExp() {
   gas.running = false;
+  gas.tSim = 0;
   gas.xNow = 0;
-  gas.bubbles = [];
+  gas.history = [{ t: 0, v: 0 }];
   gas.tubeBubbles = [];
-  const b = document.getElementById('gasBadge');
-  b.textContent = 'Montage prêt';
-  b.className = 'status-pill pill-neutral';
+  gas.cylBubbles = [];
+  gas.pipeBubbles = [];
+  setPill('gasPill', 'Montage prêt', 'pill-navy');
   refreshGasReadouts();
+  drawGasGraph();
 }
 
 function refreshGasReadouts() {
   const vNow = gas.xNow * V_M;
   const vFinal = gas.xMax * V_M;
-  const mRem = Math.max(0, gas.mZn - (gas.xNow * 1e-3 * M_ZN));
+  const mRem = Math.max(0, gas.mZn - gas.xNow * 1e-3 * M_ZN);
 
   document.getElementById('gasX').textContent = fmt(gas.xNow, 2) + ' mmol';
   document.getElementById('gasVol').textContent = fmt(vNow, 1) + ' mL';
   document.getElementById('gasMRem').textContent = fmt(mRem, 3) + ' g';
 
   const isCourse = Math.abs(gas.mZn - 0.20) < 0.005 && gas.vHCl === 10 && Math.abs(gas.cHCl - 2.0) < 0.05;
-  const box = document.getElementById('gasSummary');
-  box.className = gas.xNow >= gas.xMax - 0.001 ? 'observation-box ok' : 'observation-box';
-  box.innerHTML = `
-    <strong>Quantités initiales :</strong> n<sub>i</sub>(Zn) = <b>${fmt(gas.niZn, 2)} mmol</b> &nbsp;;&nbsp; n<sub>i</sub>(H<sup>+</sup>) = <b>${fmt(gas.niH, 1)} mmol</b>.<br>
-    <strong>Réactif limitant :</strong> ${gas.lim} &rarr; <b>x<sub>max</sub> = ${fmt(gas.xMax, 2)} mmol</b>.<br>
-    <strong>Volume final théorique :</strong> V<sub>f</sub>(H<sub>2</sub>) = x<sub>max</sub> &middot; V<sub>M</sub> = <b>${fmt(vFinal, 1)} mL</b>
-    ${isCourse ? ' <span style="color:#1F7A4C; font-weight:600;">(conforme aux 74 mL mesurés expérimentalement)</span>' : ''}.
-  `;
+  setNote(
+    'gasNote',
+    `<strong>Bilan théorique :</strong> n<sub>i</sub>(Zn) = <b>${fmt(gas.niZn, 2)} mmol</b> ; n<sub>i</sub>(H<sup>+</sup>) = <b>${fmt(gas.niH, 1)} mmol</b>.<br>
+     <strong>Réactif limitant :</strong> ${gas.lim} &rarr; <b>x<sub>max</sub> = ${fmt(gas.xMax, 2)} mmol</b> &rarr; <b>V<sub>f</sub>(H<sub>2</sub>) = ${fmt(vFinal, 1)} mL</b>${isCourse ? ' <span style="color:#1B7A46;font-weight:600;">(≈ 74 mL mesurés)</span>' : ''}.`,
+    gas.xNow >= gas.xMax * 0.995 ? 'ok' : ''
+  );
+}
+
+function drawGasGraph() {
+  const { ctx, w, h } = gasGraphView;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  const px = 42, py = h - 22, pw = w - 58, ph = h - 38;
+  const vFinal = Math.max(10, gas.xMax * V_M);
+  const vTop = Math.ceil(vFinal / 25) * 25;
+  const tMax = 6.0;
+
+  // Grille horizontale
+  ctx.strokeStyle = '#EDF2F7';
+  ctx.lineWidth = 1;
+  for (let k = 1; k <= 3; k++) {
+    const yy = py - (k / 3) * ph;
+    ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#64748B';
+    ctx.font = '9.5px -apple-system, Segoe UI, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(Math.round((k / 3) * vTop) + ' mL', px - 4, yy + 3);
+  }
+
+  // Axes
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(px, py - ph - 4);
+  ctx.lineTo(px, py);
+  ctx.lineTo(px + pw + 6, py);
+  ctx.stroke();
+
+  ctx.fillStyle = '#334155';
+  ctx.font = '600 10px -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Temps t (min)', px + pw / 2, h - 5);
+
+  // Asymptote horizontale Vf(H2)
+  const yVf = py - (vFinal / vTop) * ph;
+  ctx.save();
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = '#1B7A46';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(px, yVf); ctx.lineTo(px + pw, yVf); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#1B7A46';
+  ctx.font = '600 9.5px -apple-system, Segoe UI, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`Vf = ${fmt(vFinal, 1)} mL`, px + pw, yVf - 4);
+
+  // Courbe V(H2) = f(t)
+  if (gas.history.length > 1) {
+    ctx.strokeStyle = '#B42318';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    gas.history.forEach((pt, idx) => {
+      const xx = px + Math.min(1, pt.t / tMax) * pw;
+      const yy = py - (pt.v / vTop) * ph;
+      if (idx === 0) ctx.moveTo(xx, yy);
+      else ctx.lineTo(xx, yy);
+    });
+    ctx.stroke();
+  }
 }
 
 function updateAndDrawGas(ts) {
-  const ctx = gasCtx;
-  ctx.clearRect(0, 0, gasCanvas.width, gasCanvas.height);
+  const { ctx, w, h } = gasView;
+  ctx.clearRect(0, 0, w, h);
 
-  drawLabBackdrop(ctx, gasCanvas.width, gasCanvas.height, 316);
+  drawBackdrop(ctx, w, h, 344);
 
-  if (gas.running && gas.xNow < gas.xMax) {
-    gas.xNow = Math.min(gas.xMax, gas.xNow + gas.xMax * 0.0042);
+  // Cinétique exponentielle réaliste
+  if (gas.running) {
+    gas.tSim += 0.018; // ~5.5 s d'animation pour atteindre 6 min simulées
+    const frac = 1 - Math.exp(-gas.tSim * 0.92);
+    const rate = Math.exp(-gas.tSim * 0.92);
+    gas.xNow = gas.xMax * frac;
 
-    if (Math.random() < 0.45) {
-      gas.bubbles.push({
-        x: 416 + (Math.random() - 0.5) * 16,
-        y: 288,
-        r: 2.6 + Math.random() * 2.4
-      });
+    if (gas.history.length === 0 || gas.tSim - gas.history[gas.history.length - 1].t > 0.08) {
+      gas.history.push({ t: gas.tSim, v: gas.xNow * V_M });
     }
-    if (Math.random() < 0.42) {
-      gas.tubeBubbles.push({
-        x: 102 + (Math.random() - 0.5) * 26,
-        y: 292,
-        r: 1.8 + Math.random() * 1.8
-      });
+
+    if (Math.random() < 0.72 * rate) {
+      gas.tubeBubbles.push({ x: 112 + (Math.random() - 0.5) * 28, y: 318, r: 1.6 + Math.random() * 1.8 });
     }
-    if (activeTab === 2 && ts - gas.lastAudio > 105) {
-      soundFizzBubble(0.042);
+    if (Math.random() < 0.65 * rate) {
+      gas.cylBubbles.push({ x: 444 + (Math.random() - 0.5) * 16, y: 310, r: 2.5 + Math.random() * 2.5 });
+    }
+    if (activeTab === 2 && rate > 0.05 && ts - gas.lastAudio > (75 + (1 - rate) * 180)) {
+      playFizz(0.042 * Math.max(0.25, rate));
       gas.lastAudio = ts;
     }
 
-    refreshGasReadouts();
-
-    if (gas.xNow >= gas.xMax) {
+    if (gas.tSim >= 6.0) {
+      gas.xNow = gas.xMax;
       gas.running = false;
-      const b = document.getElementById('gasBadge');
-      b.textContent = 'État final atteint';
-      b.className = 'status-pill pill-done';
+      gas.history.push({ t: 6.0, v: gas.xMax * V_M });
+      setPill('gasPill', 'État final atteint', 'pill-green');
     }
+    refreshGasReadouts();
+    drawGasGraph();
   }
 
   const vFinal = gas.xMax * V_M;
@@ -2162,120 +2335,111 @@ function updateAndDrawGas(ts) {
   const vNow = gas.xNow * V_M;
   const gasFrac = Math.min(1, vNow / maxScale);
 
-  // --- POTENCE & PINCE DE MAINTIEN (GAUCHE) ---
-  ctx.fillStyle = '#52606D';
-  ctx.fillRect(36, 310, 88, 8);        // socle fonte
-  ctx.fillRect(48, 70, 7, 242);        // tige verticale
-  ctx.fillStyle = '#6B7A8A';
-  ctx.fillRect(55, 174, 24, 9);        // pince tenant le tube
+  // --- POTENCE GAUCHE (MAINTIEN DU TUBE RÉACTIONNEL) ---
+  ctx.fillStyle = '#4B5866';
+  roundedRect(ctx, 34, 336, 98, 9, 2); ctx.fill();
+  ctx.fillRect(48, 72, 7, 266);
+  ctx.fillStyle = '#687788';
+  ctx.fillRect(55, 186, 28, 10); // pince
 
   // --- 1. TUBE À ESSAIS (Zn + HCl) ---
-  drawRealisticTube(ctx, 102, 306, 50, 188, 'rgba(182, 222, 248, 0.55)', 98, gas.running ? 0.35 : 0);
+  drawGlassTube(ctx, 112, 330, 52, 202, 'rgba(182, 224, 248, 0.55)', 106, gas.running ? 0.32 : 0, 0);
 
-  // Grains de zinc au fond
-  const znFrac = Math.max(0, (gas.niZn - gas.xNow) / Math.max(0.1, gas.niZn));
-  if (znFrac > 0.02) {
-    const zh = 16 * znFrac;
+  // Granules de zinc au fond
+  const znRemFrac = Math.max(0, (gas.niZn - gas.xNow) / Math.max(0.1, gas.niZn));
+  if (znRemFrac > 0.015) {
+    const zh = 17 * znRemFrac;
     ctx.fillStyle = '#64748B';
-    drawRoundedRect(ctx, 102 - 15, 299 - zh, 30, zh, 5);
+    roundedRect(ctx, 112 - 16, 323 - zh, 32, zh, 5);
     ctx.fill();
   }
 
-  // Bulles dans le tube réactionnel
+  // Bulles dans le tube à essais
   for (let i = gas.tubeBubbles.length - 1; i >= 0; i--) {
     const b = gas.tubeBubbles[i];
-    b.y -= 1.8;
-    if (b.y < 210) { gas.tubeBubbles.splice(i, 1); continue; }
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.strokeStyle = '#3A5878';
+    b.y -= 1.85;
+    if (b.y < 226) { gas.tubeBubbles.splice(i, 1); continue; }
+    ctx.fillStyle = 'rgba(255,255,255,0.86)';
+    ctx.strokeStyle = '#365575';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  // Bouchon percé sur le tube réactionnel
+  ctx.fillStyle = '#39424D';
+  ctx.beginPath();
+  ctx.moveTo(83, 114); ctx.lineTo(141, 114); ctx.lineTo(136, 138); ctx.lineTo(88, 138); ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#1D232A';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // --- POTENCE DROITE (MAINTIEN DE L'ÉPROUVETTE RETOURNÉE) ---
+  ctx.fillStyle = '#4B5866';
+  ctx.fillRect(558, 42, 7, 302);
+  roundedRect(ctx, 534, 336, 62, 9, 2); ctx.fill();
+  ctx.fillStyle = '#687788';
+  ctx.fillRect(482, 132, 76, 9);
+
+  // --- 2. CUVE À EAU EN VERRE ---
+  const cwX = 290, cwY = 240, cwW = 285, cwH = 104;
+  ctx.fillStyle = 'rgba(170, 214, 246, 0.45)';
+  ctx.fillRect(cwX + 2, cwY + 22, cwW - 4, cwH - 24);
+  ctx.strokeStyle = 'rgba(65, 130, 185, 0.58)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(cwX + 2, cwY + 22); ctx.lineTo(cwX + cwW - 2, cwY + 22); ctx.stroke();
+
+  ctx.strokeStyle = '#365575';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(cwX, cwY); ctx.lineTo(cwX, cwY + cwH); ctx.lineTo(cwX + cwW, cwY + cwH); ctx.lineTo(cwX + cwW, cwY);
+  ctx.stroke();
+
+  // --- 3. ÉPROUVETTE GRADUÉE RETOURNÉE ---
+  const cylX = 406, cylTop = 44, cylW = 76, cylH = 276;
+  const usableH = cylH - 42;
+  const gasH = gasFrac * usableH;
+  const waterTopY = cylTop + gasH;
+
+  // Poche de dihydrogène accumulé
+  const hg = ctx.createLinearGradient(0, cylTop, 0, Math.max(cylTop + 6, waterTopY));
+  hg.addColorStop(0, 'rgba(210, 232, 248, 0.78)');
+  hg.addColorStop(1, 'rgba(244, 249, 254, 0.55)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(cylX + 1, cylTop + 1, cylW - 2, gasH);
+
+  // Eau dans l'éprouvette
+  ctx.fillStyle = 'rgba(128, 190, 240, 0.54)';
+  ctx.fillRect(cylX + 1, waterTopY, cylW - 2, (cylTop + cylH) - waterTopY);
+
+  // Ménisque réaliste
+  if (gasH > 2) {
+    ctx.beginPath();
+    ctx.moveTo(cylX + 2, waterTopY);
+    ctx.quadraticCurveTo(cylX + cylW / 2, waterTopY + 5.5, cylX + cylW - 2, waterTopY);
+    ctx.strokeStyle = '#26537C';
+    ctx.lineWidth = 1.7;
+    ctx.stroke();
+  }
+
+  // Bulles montant dans l'éprouvette
+  for (let i = gas.cylBubbles.length - 1; i >= 0; i--) {
+    const b = gas.cylBubbles[i];
+    b.y -= 2.45;
+    b.x += Math.sin(b.y * 0.08 + i) * 0.45;
+    if (b.y <= waterTopY + 4) { gas.cylBubbles.splice(i, 1); continue; }
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.strokeStyle = '#2B537C';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
-  // Bouchon percé sur le tube
-  ctx.fillStyle = '#3E4752';
-  ctx.beginPath();
-  ctx.moveTo(74, 104); ctx.lineTo(130, 104); ctx.lineTo(125, 128); ctx.lineTo(79, 128); ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#1F252B';
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  // --- 2. CUVE À EAU EN VERRE ---
-  const cwX = 272, cwY = 224, cwW = 282, cwH = 92;
-  ctx.fillStyle = 'rgba(176, 218, 248, 0.48)';
-  ctx.fillRect(cwX + 2, cwY + 20, cwW - 4, cwH - 22);
-
-  // Surface d'eau de la cuve
-  ctx.strokeStyle = 'rgba(65, 130, 185, 0.6)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(cwX + 2, cwY + 20);
-  ctx.lineTo(cwX + cwW - 2, cwY + 20);
-  ctx.stroke();
-
-  // Parois de la cuve
-  ctx.strokeStyle = '#3A5878';
-  ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  ctx.moveTo(cwX, cwY);
-  ctx.lineTo(cwX, cwY + cwH);
-  ctx.lineTo(cwX + cwW, cwY + cwH);
-  ctx.lineTo(cwX + cwW, cwY);
-  ctx.stroke();
-
-  // --- 3. ÉPROUVETTE GRADUÉE RETOURNÉE ---
-  const cylX = 380, cylTop = 44, cylW = 72, cylH = 250;
-  const usableH = cylH - 36;
-  const gasH = gasFrac * usableH;
-  const waterTopY = cylTop + gasH;
-
-  // Volume de gaz H2 en haut (brume légère distincte)
-  const gasGrad = ctx.createLinearGradient(0, cylTop, 0, Math.max(cylTop + 5, waterTopY));
-  gasGrad.addColorStop(0, 'rgba(218, 234, 248, 0.72)');
-  gasGrad.addColorStop(1, 'rgba(244, 249, 253, 0.55)');
-  ctx.fillStyle = gasGrad;
-  ctx.fillRect(cylX + 1, cylTop + 1, cylW - 2, gasH);
-
-  // Colonne d'eau restante dans l'éprouvette
-  ctx.fillStyle = 'rgba(135, 194, 242, 0.55)';
-  ctx.fillRect(cylX + 1, waterTopY, cylW - 2, (cylTop + cylH) - waterTopY);
-
-  // Ménisque eau / gaz
-  if (gasH > 2) {
-    ctx.beginPath();
-    ctx.moveTo(cylX + 2, waterTopY);
-    ctx.quadraticCurveTo(cylX + cylW / 2, waterTopY + 5, cylX + cylW - 2, waterTopY);
-    ctx.strokeStyle = '#2B5A84';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-  }
-
-  // Bulles de H2 montant dans l'éprouvette
-  for (let i = gas.bubbles.length - 1; i >= 0; i--) {
-    const b = gas.bubbles[i];
-    b.y -= 2.3;
-    b.x += Math.sin(b.y * 0.09) * 0.45;
-    if (b.y <= waterTopY + 4) {
-      gas.bubbles.splice(i, 1);
-      continue;
-    }
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.strokeStyle = '#2C5282';
-    ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  }
-
-  // Reflet vertical du verre de l'éprouvette
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+  // Reflets + contour + graduations fines
+  ctx.strokeStyle = 'rgba(255,255,255,0.78)';
   ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(cylX + 8, cylTop + 8);
-  ctx.lineTo(cylX + 8, cylTop + cylH - 8);
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cylX + 8, cylTop + 8); ctx.lineTo(cylX + 8, cylTop + cylH - 8); ctx.stroke();
 
-  // Contour et graduations
-  ctx.strokeStyle = '#3A5878';
+  ctx.strokeStyle = '#365575';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.moveTo(cylX, cylTop + cylH);
@@ -2285,67 +2449,68 @@ function updateAndDrawGas(ts) {
   ctx.stroke();
 
   ctx.lineWidth = 1.1;
-  ctx.fillStyle = '#1E3A5F';
+  ctx.fillStyle = '#1B365D';
   ctx.font = '600 10.5px -apple-system, Segoe UI, sans-serif';
   ctx.textAlign = 'left';
-  for (let i = 0; i <= 5; i++) {
-    const gy = cylTop + (i / 5) * usableH;
+  for (let i = 0; i <= 10; i++) {
+    const gy = cylTop + (i / 10) * usableH;
+    const major = i % 2 === 0;
     ctx.beginPath();
     ctx.moveTo(cylX, gy);
-    ctx.lineTo(cylX + 12, gy);
+    ctx.lineTo(cylX + (major ? 13 : 7), gy);
     ctx.stroke();
-    ctx.fillText(Math.round((i / 5) * maxScale) + ' mL', cylX + 15, gy + 3.5);
+    if (major) {
+      ctx.fillText(Math.round((i / 10) * maxScale) + ' mL', cylX + 16, gy + 3.5);
+    }
   }
 
-  // --- 4. TUBE À DÉGAGEMENT SOUPLE ---
+  // --- 4. TUBE À DÉGAGEMENT ---
   ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 5.2;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath();
-  ctx.moveTo(102, 104);
-  ctx.lineTo(102, 62);
-  ctx.lineTo(234, 62);
-  ctx.lineTo(336, 300);
-  ctx.lineTo(416, 300);
-  ctx.lineTo(416, 282);
+  ctx.moveTo(112, 114);
+  ctx.lineTo(112, 66);
+  ctx.lineTo(246, 66);
+  ctx.lineTo(354, 326);
+  ctx.lineTo(444, 326);
+  ctx.lineTo(444, 306);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // Reflet interne du tube à dégagement
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-
-  // Annotations propres
+  // Légendes paillasse
   ctx.textAlign = 'center';
   ctx.font = '700 12px -apple-system, Segoe UI, sans-serif';
-  ctx.fillStyle = '#1A2433';
-  ctx.fillText('Zn(s) + HCl(aq)', 102, 344);
-  ctx.fillStyle = '#1E3A5F';
-  ctx.fillText('Cuve à eau', 416, 344);
+  ctx.fillStyle = '#172331';
+  ctx.fillText('Zn(s) + HCl(aq)', 112, 374);
+  ctx.fillStyle = '#1B365D';
+  ctx.fillText('Cuve à eau', 432, 374);
 
   if (vNow > 1.5) {
     ctx.fillStyle = '#B42318';
     ctx.font = '700 12.5px -apple-system, Segoe UI, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`H₂(g) : ${fmt(vNow, 1)} mL`, cylX + cylW + 10, Math.max(66, cylTop + gasH / 2 + 4));
+    ctx.fillText(`H₂ : ${fmt(vNow, 1)} mL`, cylX + cylW + 10, Math.max(66, cylTop + gasH / 2 + 4));
   }
 }
 
 /* =========================================================================
-   BOUCLE D'ANIMATION PRINCIPALE
+   8. BOUCLE D'ANIMATION 60 FPS
    ========================================================================= */
-function renderLoop(ts) {
+function animate(ts) {
   if (activeTab === 0) updateAndDrawLab(ts);
   else if (activeTab === 1) updateAndDrawMicro(ts);
   else if (activeTab === 2) updateAndDrawGas(ts);
-  requestAnimationFrame(renderLoop);
+  requestAnimationFrame(animate);
 }
 
 resetLab();
 updateMicroParams();
 updateGasParams();
-requestAnimationFrame(renderLoop);
+requestAnimationFrame(animate);
 </script>
 </body>
 </html>
